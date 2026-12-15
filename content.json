@@ -1,0 +1,1456 @@
+{
+  "levels": [
+    {
+      "title": "Starter English",
+      "chapters": [
+        {
+          "title": "What Is Grammar?",
+          "definition": "Grammar is the set of rules that helps us speak and write correctly.",
+          "urdu": "Grammar وہ آسان اصول ہیں جن کی مدد سے ہم درست انگریزی بولتے اور لکھتے ہیں۔",
+          "types": "Grammar helps us make clear sentences. Start with words, then make sentences.",
+          "example": "I am a student. / میں ایک طالب علم ہوں۔",
+          "practice": "Read a sentence and find its words."
+        },
+        {
+          "title": "Words and Sentences",
+          "definition": "A word has meaning. A sentence is a group of words that gives a complete idea.",
+          "urdu": "Word بامعنی لفظ ہے۔ Sentence الفاظ کا ایسا مجموعہ ہے جو مکمل بات بتائے۔",
+          "types": "A sentence usually starts with a capital letter and ends with a full stop, question mark, or exclamation mark.",
+          "example": "Book = کتاب. She is happy. / وہ خوش ہے۔",
+          "practice": "Write three short sentences."
+        },
+        {
+          "title": "Noun",
+          "definition": "A noun is the name of a person, place, animal, thing, or idea.",
+          "urdu": "Noun کسی شخص، جگہ، جانور، چیز یا خیال کے نام کو کہتے ہیں۔",
+          "types": "Main types: proper noun (Ali), common noun (boy), collective noun (team), abstract noun (love), material noun (gold).",
+          "example": "Sara has a cat. / سارہ کے پاس ایک بلی ہے۔",
+          "practice": "Find the nouns in: The boy has a ball."
+        },
+        {
+          "title": "Pronoun",
+          "definition": "A pronoun is a word we use instead of a noun.",
+          "urdu": "Pronoun اسم کی جگہ استعمال ہونے والا لفظ ہے۔",
+          "types": "Personal: I, you, he, she, it, we, they. Possessive: mine, yours. Reflexive: myself, yourself.",
+          "example": "Ali is kind. He helps me. / علی مہربان ہے۔ وہ میری مدد کرتا ہے۔",
+          "practice": "Replace 'Ayesha' with a pronoun."
+        },
+        {
+          "title": "Articles: A, An, The",
+          "definition": "A, an, and the are small words used before nouns.",
+          "urdu": "A, an اور the اسم سے پہلے استعمال ہوتے ہیں۔",
+          "types": "Use 'a' before a consonant sound, 'an' before a vowel sound, and 'the' for a particular thing.",
+          "example": "a pen, an egg, the moon / ایک قلم، ایک انڈا، چاند",
+          "practice": "Choose: ___ orange."
+        },
+        {
+          "title": "Singular and Plural",
+          "definition": "Singular means one. Plural means more than one.",
+          "urdu": "Singular واحد اور plural جمع کو کہتے ہیں۔",
+          "types": "Usually add -s or -es: book/books, box/boxes. Some change: child/children, man/men.",
+          "example": "One apple; three apples. / ایک سیب؛ تین سیب",
+          "practice": "Write the plural of: bus, baby, child."
+        }
+      ]
+    },
+    {
+      "title": "Building Blocks",
+      "chapters": [
+        {
+          "title": "Verb",
+          "definition": "A verb tells what someone or something does, or what state they are in.",
+          "urdu": "Verb کام یا حالت بتانے والا لفظ ہے۔",
+          "types": "Action verbs: eat, play, write. Being verbs: am, is, are, was, were. Helping verbs help the main verb.",
+          "example": "The baby sleeps. / بچہ سوتا ہے۔",
+          "practice": "Find the verb: Birds fly."
+        },
+        {
+          "title": "Adjective",
+          "definition": "An adjective tells us more about a noun or pronoun.",
+          "urdu": "Adjective اسم یا ضمیر کی خوبی، رنگ، تعداد یا حالت بتاتا ہے۔",
+          "types": "Quality: kind; colour: red; number: three; size: big; demonstrative: this, those.",
+          "example": "It is a red ball. / یہ سرخ گیند ہے۔",
+          "practice": "Add an adjective to 'flower'."
+        },
+        {
+          "title": "Adverb",
+          "definition": "An adverb tells us how, when, where, or how often something happens.",
+          "urdu": "Adverb بتاتا ہے کہ کام کیسے، کب، کہاں یا کتنی بار ہوتا ہے۔",
+          "types": "Manner: slowly; time: today; place: here; frequency: often; degree: very.",
+          "example": "She speaks slowly. / وہ آہستہ بولتی ہے۔",
+          "practice": "Find the adverb: He runs quickly."
+        },
+        {
+          "title": "Preposition",
+          "definition": "A preposition shows the relation of a noun or pronoun to another word.",
+          "urdu": "Preposition اسم یا ضمیر کا دوسرے لفظ سے تعلق ظاہر کرتا ہے۔",
+          "types": "Place: in, on, under; time: at, on, in; direction: to, into, from.",
+          "example": "The cup is on the table. / کپ میز پر ہے۔",
+          "practice": "Complete: The cat is ___ the chair."
+        },
+        {
+          "title": "Conjunction",
+          "definition": "A conjunction joins words or groups of words.",
+          "urdu": "Conjunction الفاظ یا جملوں کو ملاتا ہے۔",
+          "types": "and adds; but shows contrast; or gives a choice; because gives a reason; although shows contrast.",
+          "example": "I like tea and milk. / مجھے چائے اور دودھ پسند ہیں۔",
+          "practice": "Join: I was tired. I slept."
+        },
+        {
+          "title": "Interjection and Determiners",
+          "definition": "An interjection shows a sudden feeling. A determiner comes before a noun to point it out or describe its amount.",
+          "urdu": "Interjection اچانک جذبہ ظاہر کرتا ہے۔ Determiner اسم سے پہلے آ کر اس کی نشاندہی یا مقدار بتاتا ہے۔",
+          "types": "Interjections: Wow!, Alas!, Hurrah! Determiners: this, that, some, many, each, every.",
+          "example": "Wow! This is a lovely bag. / واہ! یہ خوبصورت بیگ ہے۔",
+          "practice": "Use 'some' in a sentence."
+        }
+      ]
+    },
+    {
+      "title": "Parts of Speech",
+      "chapters": [
+        {
+          "title": "The Eight Parts of Speech",
+          "definition": "Parts of speech are groups of words based on the job they do in a sentence.",
+          "urdu": "جملے میں الفاظ کے کام کے لحاظ سے ان کی آٹھ بنیادی اقسام ہیں۔",
+          "types": "Noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection.",
+          "example": "The clever girl sings sweetly. / ذہین لڑکی خوش آوازی سے گاتی ہے۔",
+          "practice": "Label each word in: Ali runs fast."
+        },
+        {
+          "title": "Noun: More Types",
+          "definition": "Nouns can name people and things, groups, ideas, materials, and things we can or cannot count.",
+          "urdu": "Noun کی اقسام میں خاص، عام، اجتماعی، مجرد، مادّی، countable اور uncountable شامل ہیں۔",
+          "types": "Proper: Pakistan. Common: country. Collective: team. Abstract: courage. Material: silver. Countable: books. Uncountable: water.",
+          "example": "Our team showed courage. / ہماری ٹیم نے بہادری دکھائی۔",
+          "practice": "Is 'water' countable or uncountable?"
+        },
+        {
+          "title": "Pronoun Types",
+          "definition": "Pronouns replace nouns and help us avoid repeating names.",
+          "urdu": "Pronoun اسم کی جگہ آتا ہے اور نام بار بار دہرانے سے بچاتا ہے۔",
+          "types": "Personal: she; possessive: hers; reflexive: herself; demonstrative: this; interrogative: who; relative: who; indefinite: someone.",
+          "example": "This is my book. It is mine. / یہ میری کتاب ہے۔ یہ میری ہے۔",
+          "practice": "Choose a relative pronoun for a person."
+        },
+        {
+          "title": "Verb Forms",
+          "definition": "A verb can change its form to show time, agreement, or its role in a sentence.",
+          "urdu": "Verb کی شکل زمانے اور جملے کے مطابق بدل سکتی ہے۔",
+          "types": "Base: go; past: went; past participle: gone; -ing: going. Regular: play/played. Irregular: go/went.",
+          "example": "She has gone home. / وہ گھر جا چکی ہے۔",
+          "practice": "Write the past form of 'teach'."
+        },
+        {
+          "title": "Adjectives and Comparison",
+          "definition": "Adjectives describe nouns. Some adjectives compare people or things.",
+          "urdu": "Adjective اسم کی وضاحت کرتا ہے۔ بعض صفات موازنہ بھی کرتی ہیں۔",
+          "types": "Positive: tall; comparative: taller; superlative: tallest. Irregular: good, better, best.",
+          "example": "Mina is taller than Sara. / مینا سارہ سے لمبی ہے۔",
+          "practice": "Give the comparative of 'small'."
+        },
+        {
+          "title": "Adverbs and Their Uses",
+          "definition": "Adverbs add details about a verb, adjective, or another adverb.",
+          "urdu": "Adverb فعل، صفت یا دوسرے adverb کے بارے میں مزید بات بتاتا ہے۔",
+          "types": "Manner, time, place, frequency, degree. Not every adverb ends in -ly: fast, well, often.",
+          "example": "He works very carefully. / وہ بہت احتیاط سے کام کرتا ہے۔",
+          "practice": "Make an adverb from 'slow'."
+        }
+      ]
+    },
+    {
+      "title": "Sentence Skills",
+      "chapters": [
+        {
+          "title": "Subject and Predicate",
+          "definition": "The subject tells who or what the sentence is about. The predicate tells us something about the subject.",
+          "urdu": "Subject وہ ہے جس کے بارے میں بات ہو۔ Predicate اس کے بارے میں بتاتا ہے۔",
+          "types": "Subject: The little bird. Predicate: is singing.",
+          "example": "The little bird is singing. / ننھا پرندہ گا رہا ہے۔",
+          "practice": "Underline the subject in: My father works."
+        },
+        {
+          "title": "Objects",
+          "definition": "An object receives the action of a verb or tells who receives something.",
+          "urdu": "Object فعل کے کام کا اثر قبول کرتا ہے یا بتاتا ہے کہ چیز کس کو ملی۔",
+          "types": "Direct object: I read a book. Indirect object: I gave Ali a pen.",
+          "example": "She opened the door. / اس نے دروازہ کھولا۔",
+          "practice": "Find the object: He kicked the ball."
+        },
+        {
+          "title": "Complements",
+          "definition": "A complement completes the meaning of a sentence.",
+          "urdu": "Complement جملے کے معنی کو مکمل کرتا ہے۔",
+          "types": "Subject complement: He is a doctor. Object complement: They made him captain.",
+          "example": "The soup tastes good. / سوپ مزیدار لگتا ہے۔",
+          "practice": "Find the complement: She is happy."
+        },
+        {
+          "title": "Phrases",
+          "definition": "A phrase is a group of words that works together but is not a complete sentence.",
+          "urdu": "Phrase الفاظ کا ایسا مجموعہ ہے جو مل کر کام کرتا ہے مگر مکمل جملہ نہیں ہوتا۔",
+          "types": "Noun phrase: a red car. Verb phrase: has been working. Prepositional phrase: in the room.",
+          "example": "The boy in the blue shirt is my brother. / نیلی قمیض والا لڑکا میرا بھائی ہے۔",
+          "practice": "Find the phrase: under the old bridge."
+        },
+        {
+          "title": "Clauses",
+          "definition": "A clause is a group of words with a subject and a verb.",
+          "urdu": "Clause الفاظ کا ایسا مجموعہ ہے جس میں subject اور verb ہوتے ہیں۔",
+          "types": "Independent clause gives a complete idea. Dependent clause needs another clause. Common kinds: noun, adjective, adverb clauses.",
+          "example": "I smiled because I was happy. / میں مسکرایا کیونکہ میں خوش تھا۔",
+          "practice": "Which part is dependent: 'because it rained'?"
+        },
+        {
+          "title": "Sentence Types",
+          "definition": "Sentences can be grouped by their purpose and by their structure.",
+          "urdu": "جملوں کو مقصد اور ساخت کے لحاظ سے تقسیم کیا جاتا ہے۔",
+          "types": "Purpose: statement, question, command, exclamation. Structure: simple, compound, complex, compound-complex.",
+          "example": "Please close the door. / براہِ کرم دروازہ بند کریں۔",
+          "practice": "Change 'You are ready.' into a question."
+        }
+      ]
+    },
+    {
+      "title": "Present and Past Tenses",
+      "chapters": [
+        {
+          "title": "Tense Basics",
+          "definition": "Tense helps show when an action happens: now, before now, or later.",
+          "urdu": "Tense بتاتا ہے کہ کام کب ہوتا ہے: ابھی، پہلے یا بعد میں۔",
+          "types": "Three time groups: present, past, future. Each group has simple, continuous, perfect, and perfect continuous forms.",
+          "example": "I study every day. / میں ہر روز پڑھتا ہوں۔",
+          "practice": "Which tense shows a regular habit?"
+        },
+        {
+          "title": "Present Simple",
+          "definition": "Present simple is used for habits, facts, and regular actions.",
+          "urdu": "Present Simple عادت، حقیقت اور روزمرہ کام کے لیے استعمال ہوتا ہے۔",
+          "types": "Form: I/you/we/they + base verb; he/she/it + verb-s/es. Negative: do/does not + base verb.",
+          "example": "She teaches English. / وہ انگریزی پڑھاتی ہے۔",
+          "practice": "Make a negative: He plays cricket."
+        },
+        {
+          "title": "Present Continuous",
+          "definition": "Present continuous describes an action happening now or around now.",
+          "urdu": "Present Continuous ایسا کام بتاتا ہے جو ابھی جاری ہو۔",
+          "types": "Form: am/is/are + verb-ing. Negative adds not. Questions put am/is/are first.",
+          "example": "They are learning. / وہ سیکھ رہے ہیں۔",
+          "practice": "Complete: I ___ (read) now."
+        },
+        {
+          "title": "Present Perfect",
+          "definition": "Present perfect connects a past action with the present.",
+          "urdu": "Present Perfect ماضی کے ایسے کام کو بتاتا ہے جس کا تعلق ابھی سے ہو۔",
+          "types": "Form: has/have + past participle. Common words: already, just, yet, ever, never.",
+          "example": "I have finished my homework. / میں اپنا کام مکمل کر چکا ہوں۔",
+          "practice": "Choose: She has ___ (write/written) a letter."
+        },
+        {
+          "title": "Present Perfect Continuous",
+          "definition": "This tense shows an action that started earlier and is still continuing, or has a present result.",
+          "urdu": "یہ زمانہ ایسے کام کی مدت بتاتا ہے جو پہلے شروع ہوا اور اب تک جاری ہے یا اس کا اثر موجود ہے۔",
+          "types": "Form: has/have been + verb-ing. Use for with a period and since with a starting point.",
+          "example": "He has been waiting for an hour. / وہ ایک گھنٹے سے انتظار کر رہا ہے۔",
+          "practice": "Use since or for: ___ Monday."
+        },
+        {
+          "title": "Past Simple and Past Continuous",
+          "definition": "Past simple tells about a finished past action. Past continuous tells what was happening at a past time.",
+          "urdu": "Past Simple ماضی کا مکمل کام، Past Continuous ماضی میں جاری کام بتاتا ہے۔",
+          "types": "Past simple: verb-ed or irregular past. Past continuous: was/were + verb-ing.",
+          "example": "I visited Lahore. I was sleeping when you called. / میں لاہور گیا۔ جب تم نے فون کیا تو میں سو رہا تھا۔",
+          "practice": "Choose: They ___ (play) when it started raining."
+        }
+      ]
+    },
+    {
+      "title": "Future Tenses and Voice",
+      "chapters": [
+        {
+          "title": "Future Simple",
+          "definition": "Future simple talks about a future action, promise, decision, or prediction.",
+          "urdu": "Future Simple آنے والے کام، وعدے یا اندازے کے لیے استعمال ہوتا ہے۔",
+          "types": "Form: will + base verb. Also use going to for plans and evidence-based predictions.",
+          "example": "I will help you. / میں آپ کی مدد کروں گا۔",
+          "practice": "Complete: She ___ come tomorrow."
+        },
+        {
+          "title": "Future Continuous",
+          "definition": "Future continuous shows an action that will be in progress at a future time.",
+          "urdu": "Future Continuous مستقبل کے کسی وقت جاری کام بتاتا ہے۔",
+          "types": "Form: will be + verb-ing.",
+          "example": "At 8 pm, we will be studying. / رات آٹھ بجے ہم پڑھ رہے ہوں گے۔",
+          "practice": "Make a future continuous sentence with 'travel'."
+        },
+        {
+          "title": "Future Perfect",
+          "definition": "Future perfect shows that something will be complete before a future time.",
+          "urdu": "Future Perfect بتاتا ہے کہ کوئی کام مستقبل کے ایک وقت سے پہلے مکمل ہو جائے گا۔",
+          "types": "Form: will have + past participle. Often used with by + time.",
+          "example": "By Friday, I will have finished. / جمعہ تک میں مکمل کر چکا ہوں گا۔",
+          "practice": "Complete: By noon, she will have ___."
+        },
+        {
+          "title": "Future Perfect Continuous",
+          "definition": "This tense emphasizes how long an action will have continued by a future time.",
+          "urdu": "یہ زمانہ بتاتا ہے کہ مستقبل کے ایک وقت تک کام کتنی مدت سے جاری ہوگا۔",
+          "types": "Form: will have been + verb-ing. Use for a duration.",
+          "example": "By June, he will have been working here for a year. / جون تک اسے یہاں کام کرتے ایک سال ہو جائے گا۔",
+          "practice": "Make a sentence using 'for two hours'."
+        },
+        {
+          "title": "Active and Passive Voice",
+          "definition": "Active voice focuses on the doer. Passive voice focuses on the person or thing affected by the action.",
+          "urdu": "Active Voice میں کام کرنے والا اہم ہوتا ہے۔ Passive Voice میں جس پر کام ہو وہ اہم ہوتا ہے۔",
+          "types": "Passive form: suitable form of be + past participle. The doer may be added with by.",
+          "example": "Active: Ali wrote a letter. Passive: A letter was written by Ali. / علی نے خط لکھا۔ خط علی کے ذریعے لکھا گیا۔",
+          "practice": "Change to passive: The chef cooked the meal."
+        },
+        {
+          "title": "Changing Voice Correctly",
+          "definition": "When changing voice, keep the tense and meaning the same.",
+          "urdu": "Voice بدلتے وقت زمانہ اور مطلب برقرار رکھیں۔",
+          "types": "Move the object to subject position; use the correct be form; use past participle; add by + doer if useful.",
+          "example": "They are cleaning the room. → The room is being cleaned. / وہ کمرہ صاف کر رہے ہیں۔ کمرہ صاف کیا جا رہا ہے۔",
+          "practice": "Change to passive: She has completed the task."
+        }
+      ]
+    },
+    {
+      "title": "Reported Speech",
+      "chapters": [
+        {
+          "title": "Direct Speech",
+          "definition": "Direct speech gives the speaker's exact words.",
+          "urdu": "Direct Speech میں بولنے والے کے اصل الفاظ لکھے جاتے ہیں۔",
+          "types": "Use quotation marks around the exact words. Example: Sara said, “I am ready.”",
+          "example": "He said, “I am happy.” / اس نے کہا، ”میں خوش ہوں۔“",
+          "practice": "Add quotation marks to a spoken sentence."
+        },
+        {
+          "title": "Indirect Speech",
+          "definition": "Indirect speech reports what someone said without using the exact words.",
+          "urdu": "Indirect Speech میں کسی کی بات اپنے الفاظ میں بیان کی جاتی ہے۔",
+          "types": "Usually remove quotation marks. Use that for many statements. Change pronouns and time words when needed.",
+          "example": "Sara said that she was ready. / سارہ نے کہا کہ وہ تیار تھی۔",
+          "practice": "Report: He said, “I am busy.”"
+        },
+        {
+          "title": "Tense Changes",
+          "definition": "If the reporting verb is in the past, the tense often moves one step back.",
+          "urdu": "اگر reporting verb ماضی میں ہو تو اصل جملے کا tense اکثر ایک درجہ پیچھے چلا جاتا ہے۔",
+          "types": "Present simple → past simple; present continuous → past continuous; will → would; can → could. Universal truths often stay present.",
+          "example": "He said, “I work.” → He said that he worked. / اس نے کہا کہ وہ کام کرتا تھا۔",
+          "practice": "Change: She said, “I will go.”"
+        },
+        {
+          "title": "Pronouns and Time Words",
+          "definition": "Pronouns and words for time or place change according to who is speaking and when.",
+          "urdu": "Pronoun اور وقت یا جگہ کے الفاظ بولنے والے اور موقع کے مطابق بدلتے ہیں۔",
+          "types": "I may become he/she; my may become his/her; now → then; today → that day; here → there; tomorrow → the next day.",
+          "example": "He said, “I will come tomorrow.” → He said he would come the next day.",
+          "practice": "Change 'today' in reported speech."
+        },
+        {
+          "title": "Reported Questions",
+          "definition": "Reported questions use statement word order, not question word order.",
+          "urdu": "Indirect question میں عام سوال جیسی ترتیب نہیں ہوتی؛ subject پہلے آتا ہے۔",
+          "types": "Yes/no questions use if or whether. Wh-questions keep the question word. Do not use a question mark if the whole sentence is a statement.",
+          "example": "She asked if I was ready. / اس نے پوچھا کہ کیا میں تیار تھا۔",
+          "practice": "Report: He asked, “Where do you live?”"
+        },
+        {
+          "title": "Commands and Requests",
+          "definition": "Commands and requests are often reported with a verb plus object plus to or not to.",
+          "urdu": "حکم اور درخواست کو اکثر verb + object + to یا not to سے بیان کرتے ہیں۔",
+          "types": "Use told/ordered/asked/requested/advised + object + to-infinitive. Negative: not to + verb.",
+          "example": "The teacher said, “Open your books.” → The teacher told us to open our books.",
+          "practice": "Report: Mother said, “Do not run.”"
+        }
+      ]
+    },
+    {
+      "title": "Advanced Grammar",
+      "chapters": [
+        {
+          "title": "Noun Clauses",
+          "definition": "A noun clause is a group of words with a subject and verb that works like a noun.",
+          "urdu": "Noun Clause ایسا clause ہے جو جملے میں noun کا کام کرتا ہے۔",
+          "types": "It can be a subject, object, or complement. Often starts with that, what, whether, who, why.",
+          "example": "I know that he is honest. / میں جانتا ہوں کہ وہ ایماندار ہے۔",
+          "practice": "Find the noun clause: I believe that she can win."
+        },
+        {
+          "title": "Adjective Clauses",
+          "definition": "An adjective clause gives more information about a noun.",
+          "urdu": "Adjective Clause کسی noun کے بارے میں مزید معلومات دیتا ہے۔",
+          "types": "Often starts with who, whom, whose, which, or that. It may be defining or non-defining.",
+          "example": "The boy who won is my cousin. / جو لڑکا جیتا وہ میرا کزن ہے۔",
+          "practice": "Choose a relative word for a person."
+        },
+        {
+          "title": "Adverb Clauses",
+          "definition": "An adverb clause tells when, why, where, how, or under what condition something happens.",
+          "urdu": "Adverb Clause وقت، وجہ، جگہ، طریقہ یا شرط بتاتا ہے۔",
+          "types": "Time: when; reason: because; condition: if; contrast: although; purpose: so that.",
+          "example": "I stayed home because it rained. / میں گھر رہا کیونکہ بارش ہوئی۔",
+          "practice": "Join two ideas using 'although'."
+        },
+        {
+          "title": "Conditionals",
+          "definition": "Conditional sentences show a condition and its result.",
+          "urdu": "Conditional جملہ شرط اور اس کا نتیجہ بتاتا ہے۔",
+          "types": "Zero: facts. First: real future possibility. Second: imaginary present/future. Third: unreal past.",
+          "example": "If you heat ice, it melts. / اگر برف گرم کریں تو پگھلتی ہے۔",
+          "practice": "Complete: If it rains, we ___ stay home."
+        },
+        {
+          "title": "Modal Verbs",
+          "definition": "Modal verbs help express ability, permission, possibility, advice, or duty.",
+          "urdu": "Modal Verbs صلاحیت، اجازت، امکان، مشورہ یا فرض ظاہر کرتے ہیں۔",
+          "types": "can/could = ability; may/might = possibility or permission; must = strong duty; should = advice; would = polite or imagined meaning.",
+          "example": "You should drink water. / آپ کو پانی پینا چاہیے۔",
+          "practice": "Choose a modal for advice."
+        },
+        {
+          "title": "Gerunds, Infinitives and Agreement",
+          "definition": "A gerund is an -ing verb form used like a noun. An infinitive is usually to + base verb. The verb must agree with its subject.",
+          "urdu": "Gerund فعل کی ing شکل ہے جو noun کا کام کرتی ہے۔ Infinitive عموماً to + verb ہے۔ فعل subject کے مطابق ہونا چاہیے۔",
+          "types": "Gerund: Swimming is fun. Infinitive: I want to swim. Agreement: He works; they work; each student is ready.",
+          "example": "She enjoys reading. / اسے پڑھنا پسند ہے۔",
+          "practice": "Choose: Each of the boys (is/are) ready."
+        }
+      ]
+    },
+    {
+      "title": "Master English",
+      "chapters": [
+        {
+          "title": "Participles and Verbals",
+          "definition": "A participle is a verb form that can help make verb tenses or describe a noun.",
+          "urdu": "Participle فعل کی ایسی شکل ہے جو tense بنانے یا noun کی وضاحت کے لیے استعمال ہوتی ہے۔",
+          "types": "Present participle: smiling. Past participle: broken. Perfect participle: having finished. Gerund acts as a noun.",
+          "example": "The crying baby needs milk. / روتے ہوئے بچے کو دودھ چاہیے۔",
+          "practice": "Find the participle: a broken glass."
+        },
+        {
+          "title": "Phrasal Verbs",
+          "definition": "A phrasal verb is a verb plus a small word that together make a special meaning.",
+          "urdu": "Phrasal Verb فعل اور ایک چھوٹے لفظ سے مل کر بنتا ہے اور خاص مطلب دیتا ہے۔",
+          "types": "Give up = stop; look after = care for; turn on = start; find out = discover; put off = delay.",
+          "example": "Please look after my bag. / براہِ کرم میرے بیگ کا خیال رکھیں۔",
+          "practice": "What does 'give up' mean?"
+        },
+        {
+          "title": "Word Formation",
+          "definition": "Word formation is the way we make new words from old words.",
+          "urdu": "Word Formation الفاظ سے نئے الفاظ بنانے کا طریقہ ہے۔",
+          "types": "Prefix at the beginning: unhappy. Suffix at the end: kindness. Compound: classroom. Conversion: email (noun/verb).",
+          "example": "help → helpful → helpless / مدد → مددگار → بے مدد",
+          "practice": "Add a prefix to 'possible' to make its opposite."
+        },
+        {
+          "title": "Common Errors",
+          "definition": "A common error is a mistake that many learners make in speaking or writing.",
+          "urdu": "Common Error ایسی عام غلطی ہے جو سیکھنے والے اکثر کرتے ہیں۔",
+          "types": "Check subject-verb agreement, tense, articles, prepositions, plurals, and word order.",
+          "example": "Correct: She doesn't like tea. Not: She don't like tea. / درست: اسے چائے پسند نہیں۔",
+          "practice": "Correct: He go to school."
+        },
+        {
+          "title": "Punctuation and Writing Style",
+          "definition": "Punctuation marks help readers understand writing. Style means choosing words for the situation.",
+          "urdu": "Punctuation تحریر کو واضح کرتی ہے۔ Style موقع کے مطابق الفاظ چننے کا طریقہ ہے۔",
+          "types": "Full stop, comma, question mark, apostrophe, quotation marks, colon, semicolon. Formal and informal styles differ.",
+          "example": "Please bring a pen, a book, and a ruler. / براہِ کرم قلم، کتاب اور فٹ ruler لائیں۔",
+          "practice": "Add punctuation: where are you going"
+        },
+        {
+          "title": "Paragraph, Essay and Proofreading",
+          "definition": "A paragraph develops one main idea. An essay develops a topic in several paragraphs. Proofreading checks mistakes.",
+          "urdu": "Paragraph ایک مرکزی خیال بیان کرتا ہے۔ Essay کئی پیراگراف میں موضوع سمجھاتا ہے۔ Proofreading غلطیاں درست کرنے کا عمل ہے۔",
+          "types": "Paragraph: topic sentence + details + closing sentence. Essay: introduction + body + conclusion. Check grammar, spelling, and punctuation.",
+          "example": "A good paragraph has one clear main idea. / اچھے پیراگراف میں ایک واضح مرکزی خیال ہوتا ہے۔",
+          "practice": "Write a topic sentence about your school."
+        }
+      ]
+    },
+    {
+      "title": "Vocabulary, Reading and Communication",
+      "chapters": [
+        {
+          "title": "Vocabulary and Word Meaning",
+          "definition": "Vocabulary is the group of words a person knows and uses.",
+          "urdu": "Vocabulary ان الفاظ کو کہتے ہیں جنہیں انسان جانتا اور استعمال کرتا ہے۔",
+          "types": "Synonym = similar meaning; antonym = opposite meaning; homonym = same form or sound with different meanings; context clues help us understand a new word.",
+          "example": "Big = large (synonym). Hot ≠ cold (antonym). / Big اور large ہم معنی ہیں؛ hot اور cold متضاد ہیں۔",
+          "practice": "Write one synonym and one antonym for 'happy'."
+        },
+        {
+          "title": "Prefixes and Suffixes",
+          "definition": "A prefix is added to the beginning of a word. A suffix is added to the end.",
+          "urdu": "Prefix لفظ کے شروع میں اور suffix لفظ کے آخر میں لگایا جاتا ہے۔",
+          "types": "Prefixes: un-, re-, dis-, pre-. Suffixes: -ful, -less, -ness, -ment, -er.",
+          "example": "happy → unhappy; teach → teacher; kind → kindness. / خوش → ناخوش؛ پڑھانا → استاد؛ مہربانی۔",
+          "practice": "Add a prefix to 'agree' to make its opposite."
+        },
+        {
+          "title": "Synonyms and Antonyms",
+          "definition": "A synonym has a similar meaning. An antonym has an opposite meaning.",
+          "urdu": "Synonym ہم معنی اور antonym متضاد معنی والا لفظ ہے۔",
+          "types": "Synonyms: small/little, begin/start. Antonyms: easy/difficult, early/late.",
+          "example": "The task is easy, not difficult. / یہ کام آسان ہے، مشکل نہیں۔",
+          "practice": "Write an antonym for 'strong'."
+        },
+        {
+          "title": "Reading Comprehension",
+          "definition": "Reading comprehension means reading a text and understanding its meaning.",
+          "urdu": "Reading Comprehension عبارت پڑھ کر اس کا مطلب سمجھنے کو کہتے ہیں۔",
+          "types": "Find the main idea, details, sequence, cause and effect, and meaning from context.",
+          "example": "Text: Ali watered the plant every day. It grew well. Main idea: daily care helps a plant grow. / علی روز پودے کو پانی دیتا تھا، اس لیے پودا اچھا بڑھا۔",
+          "practice": "Read a short paragraph and write its main idea."
+        },
+        {
+          "title": "Summary and Note-Making",
+          "definition": "A summary gives the main points in fewer words. Notes keep important information short and clear.",
+          "urdu": "Summary کسی عبارت کے اہم نکات کو مختصر بیان کرتا ہے۔ Notes اہم باتوں کو مختصر لکھتے ہیں۔",
+          "types": "A summary includes the main idea and key points, not every small detail. Notes may use headings and bullet points.",
+          "example": "Long idea: Sara wakes early, studies, and helps at home. Summary: Sara follows a useful daily routine. / سارہ کا روزانہ معمول اچھا ہے۔",
+          "practice": "Write a two-sentence summary of a short story."
+        },
+        {
+          "title": "Everyday English and Communication",
+          "definition": "Communication is sharing information, ideas, or feelings with other people.",
+          "urdu": "Communication دوسروں کے ساتھ معلومات، خیالات یا احساسات بانٹنے کو کہتے ہیں۔",
+          "types": "Greetings, introductions, requests, asking for directions, thanking, apologizing, and polite conversation.",
+          "example": "Could you please help me? / کیا آپ براہِ کرم میری مدد کر سکتے ہیں؟",
+          "practice": "Write a polite request asking someone to explain a lesson."
+        }
+      ]
+    }
+  ],
+  "tests": [
+    [
+      [
+        "Grammar helps us to ____.",
+        [
+          "count money",
+          "speak and write correctly",
+          "draw pictures"
+        ],
+        1
+      ],
+      [
+        "A sentence gives a ____ idea.",
+        [
+          "complete",
+          "silent",
+          "unfinished"
+        ],
+        0
+      ],
+      [
+        "Which is a noun?",
+        [
+          "teacher",
+          "quickly",
+          "under"
+        ],
+        0
+      ],
+      [
+        "Which word can replace 'Ahmed'?",
+        [
+          "book",
+          "he",
+          "green"
+        ],
+        1
+      ],
+      [
+        "Choose the correct article: ___ egg.",
+        [
+          "an",
+          "the",
+          "a"
+        ],
+        0
+      ],
+      [
+        "Plural of 'box' is ____.",
+        [
+          "boxs",
+          "boxes",
+          "boxies"
+        ],
+        1
+      ],
+      [
+        "Which sentence is correct?",
+        [
+          "They am happy.",
+          "They are happy.",
+          "They is happy."
+        ],
+        1
+      ],
+      [
+        "Choose an adjective.",
+        [
+          "slowly",
+          "jump",
+          "small"
+        ],
+        2
+      ],
+      [
+        "Choose the correct preposition: The pen is ___ the bag.",
+        [
+          "and",
+          "in",
+          "wow"
+        ],
+        1
+      ],
+      [
+        "Which punctuation ends a question?",
+        [
+          "?",
+          "!",
+          "."
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "A verb tells an action or ____.",
+        [
+          "size",
+          "state",
+          "colour"
+        ],
+        1
+      ],
+      [
+        "'Kind' is an ____.",
+        [
+          "adjective",
+          "verb",
+          "adverb"
+        ],
+        0
+      ],
+      [
+        "'Carefully' tells how. It is an ____.",
+        [
+          "article",
+          "adverb",
+          "noun"
+        ],
+        1
+      ],
+      [
+        "The cat is ___ the chair.",
+        [
+          "but",
+          "under",
+          "happy"
+        ],
+        1
+      ],
+      [
+        "'And' is a ____.",
+        [
+          "adjective",
+          "conjunction",
+          "pronoun"
+        ],
+        1
+      ],
+      [
+        "'Hurrah!' is an ____.",
+        [
+          "interjection",
+          "preposition",
+          "noun"
+        ],
+        0
+      ],
+      [
+        "'Often' tells ____.",
+        [
+          "person",
+          "frequency",
+          "material"
+        ],
+        1
+      ],
+      [
+        "Choose the determiner.",
+        [
+          "these",
+          "run",
+          "softly"
+        ],
+        0
+      ],
+      [
+        "Choose the helping verb.",
+        [
+          "blue",
+          "are",
+          "table"
+        ],
+        1
+      ],
+      [
+        "Choose the correct sentence.",
+        [
+          "She beautifully sing.",
+          "She sings beautifully.",
+          "She beautiful sings."
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        "The eight parts of speech classify words by their ____.",
+        [
+          "number of letters",
+          "job in a sentence",
+          "spelling length"
+        ],
+        1
+      ],
+      [
+        "'Pakistan' is a ____ noun.",
+        [
+          "common",
+          "proper",
+          "abstract"
+        ],
+        1
+      ],
+      [
+        "'Team' is a ____ noun.",
+        [
+          "proper",
+          "material",
+          "collective"
+        ],
+        2
+      ],
+      [
+        "'Themselves' is a ____ pronoun.",
+        [
+          "question",
+          "relative",
+          "reflexive"
+        ],
+        2
+      ],
+      [
+        "Past form of 'teach' is ____.",
+        [
+          "taught",
+          "teaching",
+          "teached"
+        ],
+        0
+      ],
+      [
+        "Superlative of 'good' is ____.",
+        [
+          "goodest",
+          "better",
+          "best"
+        ],
+        2
+      ],
+      [
+        "'Very' in 'very tall' is an adverb of ____.",
+        [
+          "place",
+          "degree",
+          "time"
+        ],
+        1
+      ],
+      [
+        "Which is a preposition?",
+        [
+          "although",
+          "quickly",
+          "between"
+        ],
+        2
+      ],
+      [
+        "Which word joins ideas?",
+        [
+          "slow",
+          "but",
+          "blue"
+        ],
+        1
+      ],
+      [
+        "Which word shows sudden feeling?",
+        [
+          "Their",
+          "Wow!",
+          "Because"
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        "The subject tells who or what the sentence is ____.",
+        [
+          "about",
+          "after",
+          "under"
+        ],
+        0
+      ],
+      [
+        "In 'Mina reads a book', the direct object is ____.",
+        [
+          "reads",
+          "a book",
+          "Mina"
+        ],
+        1
+      ],
+      [
+        "In 'He is a doctor', 'a doctor' is a ____.",
+        [
+          "subject",
+          "complement",
+          "preposition"
+        ],
+        1
+      ],
+      [
+        "'In the garden' is a ____.",
+        [
+          "question",
+          "complete sentence",
+          "phrase"
+        ],
+        2
+      ],
+      [
+        "A clause has a subject and a ____.",
+        [
+          "verb",
+          "comma",
+          "title"
+        ],
+        0
+      ],
+      [
+        "'Close the window.' is a/an ____ sentence.",
+        [
+          "exclamatory",
+          "imperative",
+          "interrogative"
+        ],
+        1
+      ],
+      [
+        "'Are you ready?' is ____.",
+        [
+          "interrogative",
+          "imperative",
+          "declarative"
+        ],
+        0
+      ],
+      [
+        "'I called, but he did not answer.' is ____.",
+        [
+          "fragment",
+          "compound",
+          "simple"
+        ],
+        1
+      ],
+      [
+        "'Although I was tired' is a ____ clause.",
+        [
+          "complete",
+          "dependent",
+          "independent"
+        ],
+        1
+      ],
+      [
+        "A statement usually ends with a ____.",
+        [
+          "full stop",
+          "question mark",
+          "apostrophe"
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "Tense tells us when an action ____.",
+        [
+          "is counted",
+          "is spelled",
+          "happens"
+        ],
+        2
+      ],
+      [
+        "He ____ football every day.",
+        [
+          "playing",
+          "play",
+          "plays"
+        ],
+        2
+      ],
+      [
+        "I ____ reading now.",
+        [
+          "am",
+          "are",
+          "is"
+        ],
+        0
+      ],
+      [
+        "She has ____ her work.",
+        [
+          "finish",
+          "finished",
+          "finishing"
+        ],
+        1
+      ],
+      [
+        "They have been here ____ Monday.",
+        [
+          "at",
+          "for",
+          "since"
+        ],
+        2
+      ],
+      [
+        "Past simple of 'buy' is ____.",
+        [
+          "buyed",
+          "bought",
+          "buying"
+        ],
+        1
+      ],
+      [
+        "We ____ TV when the lights went out.",
+        [
+          "are watching",
+          "were watching",
+          "watch"
+        ],
+        1
+      ],
+      [
+        "Past perfect uses ____.",
+        [
+          "has + -ing",
+          "had + past participle",
+          "will + base"
+        ],
+        1
+      ],
+      [
+        "Choose the correct sentence.",
+        [
+          "She don't work here.",
+          "She not work here.",
+          "She doesn't work here."
+        ],
+        2
+      ],
+      [
+        "Which is a past continuous form?",
+        [
+          "has played",
+          "was playing",
+          "played"
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        "Future simple uses ____.",
+        [
+          "will + base verb",
+          "had + base verb",
+          "will + verb-ing only"
+        ],
+        0
+      ],
+      [
+        "At 9 pm, they ____ be travelling.",
+        [
+          "will",
+          "have",
+          "did"
+        ],
+        0
+      ],
+      [
+        "Future perfect uses ____.",
+        [
+          "will be + noun",
+          "will have + past participle",
+          "had + -ing"
+        ],
+        1
+      ],
+      [
+        "Future perfect continuous emphasizes ____.",
+        [
+          "a daily habit",
+          "a completed past action",
+          "duration up to a future time"
+        ],
+        2
+      ],
+      [
+        "Passive voice focuses on the ____.",
+        [
+          "adverb",
+          "speaker's opinion",
+          "receiver of the action"
+        ],
+        2
+      ],
+      [
+        "Passive of 'Sara cleaned the room' is ____.",
+        [
+          "Sara was cleaned the room.",
+          "The room cleaned Sara.",
+          "The room was cleaned by Sara."
+        ],
+        2
+      ],
+      [
+        "Passive voice usually uses be + ____.",
+        [
+          "adverb",
+          "past participle",
+          "base noun"
+        ],
+        1
+      ],
+      [
+        "Which is future continuous?",
+        [
+          "will be studying",
+          "will have studied",
+          "studied"
+        ],
+        0
+      ],
+      [
+        "'The food is cooked' is ____ voice.",
+        [
+          "passive",
+          "active",
+          "direct speech"
+        ],
+        0
+      ],
+      [
+        "Past participle of 'write' is ____.",
+        [
+          "written",
+          "wrote",
+          "writing"
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "Direct speech uses the speaker's ____ words.",
+        [
+          "exact",
+          "shortened",
+          "translated only"
+        ],
+        0
+      ],
+      [
+        "Reported speech usually removes ____ marks.",
+        [
+          "capital",
+          "full stop",
+          "quotation"
+        ],
+        2
+      ],
+      [
+        "After 'He said' in the past, 'I am happy' often becomes ____.",
+        [
+          "he be happy",
+          "he was happy",
+          "he is happy"
+        ],
+        1
+      ],
+      [
+        "'Now' often changes to ____.",
+        [
+          "tomorrow",
+          "yesterday",
+          "then"
+        ],
+        2
+      ],
+      [
+        "'Here' often changes to ____.",
+        [
+          "when",
+          "there",
+          "who"
+        ],
+        1
+      ],
+      [
+        "A reported yes/no question often uses ____.",
+        [
+          "because",
+          "although",
+          "if"
+        ],
+        2
+      ],
+      [
+        "She said, 'I will come.' → She said she ____ come.",
+        [
+          "would",
+          "can",
+          "will"
+        ],
+        0
+      ],
+      [
+        "He said, 'Please sit.' → He asked me ____ sit.",
+        [
+          "if",
+          "to",
+          "that"
+        ],
+        1
+      ],
+      [
+        "Universal truths often ____ their present tense.",
+        [
+          "double",
+          "keep",
+          "lose"
+        ],
+        1
+      ],
+      [
+        "He said, 'Do not shout.' → He told us ____ shout.",
+        [
+          "not to",
+          "not",
+          "to not"
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "A noun clause works like a ____.",
+        [
+          "preposition",
+          "noun",
+          "adjective only"
+        ],
+        1
+      ],
+      [
+        "A relative clause describes a ____.",
+        [
+          "punctuation mark",
+          "noun",
+          "tense"
+        ],
+        1
+      ],
+      [
+        "'Because it was late' gives a ____.",
+        [
+          "reason",
+          "name",
+          "plural"
+        ],
+        0
+      ],
+      [
+        "If you heat ice, it ____.",
+        [
+          "melted yesterday",
+          "will melting",
+          "melts"
+        ],
+        2
+      ],
+      [
+        "'You must stop' expresses ____.",
+        [
+          "colour",
+          "strong obligation",
+          "comparison"
+        ],
+        1
+      ],
+      [
+        "'You should rest' gives ____.",
+        [
+          "place",
+          "advice",
+          "past time"
+        ],
+        1
+      ],
+      [
+        "'Swimming is fun' uses swimming as a ____.",
+        [
+          "article",
+          "noun/gerund",
+          "preposition"
+        ],
+        1
+      ],
+      [
+        "'I want to learn' contains an ____.",
+        [
+          "infinitive",
+          "interjection",
+          "collective noun"
+        ],
+        0
+      ],
+      [
+        "Each student ____ a book.",
+        [
+          "has",
+          "having",
+          "have"
+        ],
+        0
+      ],
+      [
+        "Neither answer ____ correct.",
+        [
+          "is",
+          "be",
+          "are"
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "'A broken cup' contains a ____.",
+        [
+          "article",
+          "past participle",
+          "conjunction"
+        ],
+        1
+      ],
+      [
+        "'You must go' uses a ____ infinitive.",
+        [
+          "perfect",
+          "bare",
+          "to"
+        ],
+        1
+      ],
+      [
+        "'Look after' means ____.",
+        [
+          "look above",
+          "take care of",
+          "forget"
+        ],
+        1
+      ],
+      [
+        "'Unhappy' uses the prefix ____.",
+        [
+          "-ly",
+          "-ness",
+          "un-"
+        ],
+        2
+      ],
+      [
+        "'As cold as ice' is a ____.",
+        [
+          "metaphor",
+          "command",
+          "simile"
+        ],
+        2
+      ],
+      [
+        "'Time is a thief' is a ____.",
+        [
+          "simile",
+          "metaphor",
+          "question"
+        ],
+        1
+      ],
+      [
+        "A comma splice is a punctuation ____.",
+        [
+          "tense",
+          "error",
+          "noun"
+        ],
+        1
+      ],
+      [
+        "Choose correct subject-verb agreement.",
+        [
+          "Each boy are ready.",
+          "Each boys is ready.",
+          "Each boy is ready."
+        ],
+        2
+      ],
+      [
+        "Which is formal?",
+        [
+          "Gimme the job.",
+          "Hey, give job.",
+          "I would like to apply."
+        ],
+        2
+      ],
+      [
+        "Proofreading checks ____.",
+        [
+          "errors",
+          "uniform",
+          "weather"
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "A paragraph usually focuses on ____ main idea.",
+        [
+          "zero",
+          "one",
+          "many unrelated"
+        ],
+        1
+      ],
+      [
+        "An essay usually has introduction, body, and ____.",
+        [
+          "conclusion",
+          "greeting",
+          "address"
+        ],
+        0
+      ],
+      [
+        "Proofreading means ____.",
+        [
+          "checking and correcting",
+          "drawing",
+          "copying without reading"
+        ],
+        0
+      ],
+      [
+        "A good summary is ____.",
+        [
+          "longer than the original",
+          "unrelated",
+          "short and clear"
+        ],
+        2
+      ],
+      [
+        "Passive of 'Ali wrote it' is ____.",
+        [
+          "Ali was wrote it.",
+          "It wrote Ali.",
+          "It was written by Ali."
+        ],
+        2
+      ],
+      [
+        "A topic sentence gives the paragraph's ____.",
+        [
+          "page number",
+          "main idea",
+          "last word"
+        ],
+        1
+      ],
+      [
+        "Choose the correct sentence.",
+        [
+          "She not like tea.",
+          "She doesn't like tea.",
+          "She don't like tea."
+        ],
+        1
+      ],
+      [
+        "'Break the ice' means ____.",
+        [
+          "start a friendly conversation",
+          "break a glass",
+          "feel cold"
+        ],
+        0
+      ],
+      [
+        "A formal essay should use ____ language.",
+        [
+          "text-message only",
+          "clear and appropriate",
+          "rude"
+        ],
+        1
+      ],
+      [
+        "The final test checks learning from ____.",
+        [
+          "only punctuation",
+          "only one word",
+          "all ten levels"
+        ],
+        2
+      ]
+    ]
+  ]
+}

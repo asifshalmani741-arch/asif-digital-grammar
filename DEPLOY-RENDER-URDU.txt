@@ -1,0 +1,11 @@
+ASIF DIGITAL GRAMMAR — Render deployment notes
+
+GitHub upload: upload this ZIP file to your private repository.
+Render service (Web Service):
+- Runtime: Node
+- Build Command: unzip -o ASIF_DIGITAL_GRAMMAR_V2.zip && cd ASIF_DIGITAL_GRAMMAR_V2/server && npm install
+- Start Command: cd ASIF_DIGITAL_GRAMMAR_V2/server && npm start
+- Add environment variables: ADMIN_EMAIL, ADMIN_PASSWORD (12+ characters), JWT_SECRET (random 32+ characters), NODE_ENV=production
+- IMPORTANT: configure persistent disk and DB_PATH to a path on that disk before using real student accounts.
+
+This is a starter deployment. Payment verification, student feedback, and offline result synchronization are not implemented in this package yet. Do not collect fees or use it for real paid access until these are added and tested.

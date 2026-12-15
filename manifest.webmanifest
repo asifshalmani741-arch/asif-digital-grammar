@@ -1,0 +1,10 @@
+{
+  "name": "ASIF DIGITAL GRAMMAR",
+  "short_name": "ASIF Grammar",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#142b52",
+  "description": "Private Urdu-English grammar learning app"
+}
