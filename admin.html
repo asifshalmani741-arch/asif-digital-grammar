@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel</title>
+<style>
+body{font-family:sans-serif;background:#0f172a;color:white;padding:20px}
+.box{background:white;color:black;padding:20px;border-radius:15px}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc}
+button{width:100%;padding:12px;background:#16a34a;color:white;border:none;border-radius:8px;font-size:16px}
+.card{background:#f1f5f9;padding:12px;border-radius:10px;margin:10px 0}
+</style>
+</head>
+<body>
+<h2>🔒 Admin Panel</h2>
+<div id="login" class="box">
+<p>صرف Admin کی Gmail سے کھلے گا</p>
+<input id="email" placeholder="اپنی Gmail لکھیں">
+<button onclick="check()">کھولیں</button>
+<p id="msg"></p>
+</div>
+
+<div id="panel" class="box" style="display:none">
+<h3>آنے والے لوگ</h3>
+<div id="list"></div>
+</div>
+
+<script>
+function check(){
+  var e = document.getElementById('email').value.trim();
+  if(e === "asifshalmani741@gmail.com"){
+    document.getElementById('login').style.display='none';
+    document.getElementById('panel').style.display='block';
+    show();
+  } else {
+    document.getElementById('msg').innerText = "یہ Gmail Admin کی نہیں ہے!";
+  }
+}
+function show(){
+  var users = JSON.parse(localStorage.getItem('users') || '[]');
+  var html = "";
+  if(users.length===0) html = "ابھی کوئی نہیں آیا";
+  users.forEach(function(u){
+    html += "<div class='card'><b>نام:</b> "+u.name+"<br><b>ضلع:</b> "+u.district+"<br><b>Gmail:</b> "+u.email+"<br><b>Feedback:</b> "+u.feedback+"</div>";
+  });
+  document.getElementById('list').innerHTML = html;
+}
+</script>
+</body>
+</html>
