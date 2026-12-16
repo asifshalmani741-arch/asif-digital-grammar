@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register</title>
+<style>
+body{font-family:sans-serif;background:#0f172a;color:white;padding:20px}
+.box{background:white;color:black;padding:20px;border-radius:15px}
+input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc}
+button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border-radius:8px;font-size:16px}
+</style>
+</head>
+<body>
+<h2>📝 Register کریں</h2>
+<div class="box">
+<input id="name" placeholder="آپ کا نام">
+<input id="district" placeholder="آپ کا ضلع / شہر - جیسے Karachi">
+<input id="email" placeholder="آپ کی Gmail">
+<textarea id="feedback" placeholder="Feedback لکھیں"></textarea>
+<button onclick="save()">Register کریں</button>
+<p id="msg"></p>
+</div>
+<script>
+function save(){
+  var u = {
+    name: document.getElementById('name').value,
+    district: document.getElementById('district').value,
+    email: document.getElementById('email').value,
+    feedback: document.getElementById('feedback').value
+  };
+  var list = JSON.parse(localStorage.getItem('users') || '[]');
+  list.push(u);
+  localStorage.setItem('users', JSON.stringify(list));
+  document.getElementById('msg').innerText = "شکریہ! آپ کا Register ہو گیا!";
+}
+</script>
+</body>
+</html>
