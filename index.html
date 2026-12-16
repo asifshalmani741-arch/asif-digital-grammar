@@ -1,41 +1,57 @@
 <!doctype html><html lang="ur" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#142b52"><link rel="manifest" href="/manifest.webmanifest">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASIF DIGITAL GRAMMAR</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
-:root{--navy:#142b52;--blue:#2457a6;--gold:#e7b84b;--bg:#f3f6fb;--card:#fff;--ink:#17233a;--muted:#68758c;--line:#e2e8f0;--green:#16834b;--red:#bd3e3e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Nastaliq Urdu',serif;line-height:2}
-header{background:linear-gradient(125deg,#10264a,#2457a6);color:white;padding:21px 16px 24px;border-radius:0 0 24px 24px}
-header h1{font:700 23px Georgia,serif;text-align:center;margin:0;letter-spacing:.5px}header p{text-align:center;margin:3px 0 0;font-size:13px;color:#e8efff}
-.wrap{max-width:850px;margin:auto;padding:0 14px 40px}.panel,.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 15px #142b5208}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{margin:0;text-align:right;font:inherit;cursor:pointer;color:var(--ink);min-height:95px}.tile b{display:block;font:700 19px Georgia;color:var(--blue);direction:ltr;text-align:left}.tile small{display:block;color:var(--muted);font:12px system-ui;direction:ltr;text-align:left}
-.btn{border:0;border-radius:11px;background:var(--blue);color:white;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer}.btn.alt{background:#eaf0fb;color:var(--navy)}.btn.danger{background:#a52e36}.btn.full{width:100%}.back{border:0;background:transparent;color:var(--blue);font:inherit;padding:4px;cursor:pointer}
-h2{font-size:20px;margin:8px 0}.en{direction:ltr;text-align:left;font-family:Georgia,serif;line-height:1.65}.muted{color:var(--muted);font-size:13px}.chapter{display:block;width:100%;text-align:right;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer}.chapter b{display:block;color:var(--blue)}
-.def{background:#eef4ff;border-right:4px solid var(--blue);padding:10px 12px;border-radius:10px;margin:10px 0}.ex{background:#effaf3;border-right:4px solid var(--green);padding:10px 12px;border-radius:10px;margin:10px 0}
-input{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;font:16px system-ui;direction:ltr}.opt{display:block;width:100%;text-align:left;direction:ltr;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;font:16px Georgia;cursor:pointer}.opt.ok{background:#e9f8ef;border-color:var(--green)}.opt.bad{background:#fff0f0;border-color:var(--red)}
-.progress{height:7px;background:#e5eaf2;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold)}.score{text-align:center;font:700 42px Georgia;color:var(--blue)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style></head><body><header><h1>ASIF DIGITAL GRAMMAR</h1><p>Easy English Grammar · آسان اردو وضاحت کے ساتھ</p></header><main class="wrap"><div id="app"><div class="panel">لوڈ ہو رہا ہے...</div></div></main>
+body{margin:0;background:#f3f6fb;font-family:system-ui;line-height:1.9}
+header{background:#142b52;color:#fff;padding:20px;text-align:center}
+.wrap{max-width:800px;margin:auto;padding:14px}
+.panel{background:#fff;border-radius:14px;padding:16px;margin:12px 0}
+.btn{border:0;border-radius:10px;background:#2457a6;color:#fff;padding:11px 16px;font-weight:700;cursor:pointer;width:100%}
+input{display:block;width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px}
+.chapter{background:#eef4ff;padding:12px;border-radius:10px;margin:8px 0}
+.en{direction:ltr;text-align:left}
+</style></head><body>
+<header><h1>ASIF DIGITAL GRAMMAR</h1><p>Easy English Grammar - آسان اردو وضاحت</p></header>
+<main class="wrap"><div id="app">لوڈ ہو رہا ہے...</div></main>
 <script>
-const app=document.getElementById('app');let DATA=null,quiz=null,user=null;
-async function api(url,opts={}){let r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})},credentials:'same-origin',cache:'no-store'});let d=await r.json().catch(()=>({error:'Server response error'}));if(!r.ok)throw Error(d.error||'درخواست مکمل نہیں ہوئی');return d}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function loginScreen(msg=''){app.innerHTML=`<section class="panel"><h2>ASIF DIGITAL GRAMMAR میں خوش آمدید</h2><p>یہ نجی تعلیمی ایپ ہے۔ صرف مالک کی طرف سے اجازت یافتہ اکاؤنٹ استعمال کر سکتا ہے۔</p>${msg?`<p style="color:#b33">${esc(msg)}</p>`:''}<label>ای میل</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com"><label>پاس ورڈ</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button class="btn full" onclick="login()">لاگ اِن کریں</button><p class="muted">اکاؤنٹ یا اجازت حاصل کرنے کے لیے ایپ کے مالک سے رابطہ کریں۔</p></section>`}
-async function login(){try{await api('/api/login',{method:'POST',body:JSON.stringify({email:document.getElementById('email').value,password:document.getElementById('password').value})});await boot()}catch(e){loginScreen(e.message)}}
-async function logout(){try{await api('/api/logout',{method:'POST',body:'{}'})}catch(e){}user=null;DATA=null;loginScreen('آپ لاگ آؤٹ ہو گئے ہیں۔')}
-async function boot(){try{let me=await api('/api/me');user=me.user;DATA=await api('/api/content');home()}catch(e){loginScreen(e.message==='Unauthorized'?'براہِ کرم اجازت یافتہ اکاؤنٹ سے لاگ اِن کریں۔':e.message)}}
-function home(){let levels=DATA.levels;app.innerHTML=`<div class="row"><span>السلام علیکم، ${esc(user.email)}</span><button class="btn alt" onclick="logout()">لاگ آؤٹ</button></div>${user.role==='admin'?'<section class="panel"><h2>ایڈمن کنٹرول</h2><p class="muted">نئے طالب علم کے لیے اجازت کوڈ بنائیں۔ کوڈ صرف ایک بار دکھایا جائے گا۔</p><button class="btn" onclick="makeInvite()">نیا اجازت کوڈ</button><div id="inviteResult"></div><p><button class="btn alt" onclick="showUsers()">صارفین دیکھیں</button></p><div id="users"></div></section>':''}<section class="panel"><h2>آپ کی ڈیجیٹل گرامر کتاب</h2><p>ہر سبق میں آسان تعریف، اردو وضاحت، اقسام، مثالیں اور مشق دی گئی ہے۔ پہلے سبق پڑھیں، پھر لیول کا ٹیسٹ دیں۔</p><button class="btn" onclick="startFinal()">100 سوالات کا فائنل ٹیسٹ</button></section><div class="grid">${levels.map((l,i)=>`<button class="tile" onclick="openLevel(${i})"><b>LEVEL ${i+1}</b>${esc(l.title)}<small>${l.chapters.length} Chapters · Mock Test 10 Marks</small></button>`).join('')}</div>`}
-function openLevel(i){let l=DATA.levels[i];app.innerHTML=`<button class="back" onclick="home()">← ہوم</button><section class="panel"><h2 class="en">LEVEL ${i+1}: ${esc(l.title)}</h2><p>ہر باب کو آسانی سے پڑھیں۔ اپنی مثالیں بھی بنائیں۔</p></section><h2>ابواب / Chapters</h2>${l.chapters.map((c,j)=>`<button class="chapter" onclick="lesson(${i},${j})"><b>${j+1}. ${esc(c.title)}</b><span class="muted">${esc(c.urdu)}</span></button>`).join('')}<button class="btn full" onclick="startLevelTest(${i})">موک ٹیسٹ — 10 نمبر</button>`}
-function lesson(i,j){let c=DATA.levels[i].chapters[j];app.innerHTML=`<button class="back" onclick="openLevel(${i})">← ابواب</button><section class="panel"><h2>${esc(c.title)}</h2><div class="def"><b>Easy Definition</b><div class="en">${esc(c.definition)}</div><b>آسان اردو میں</b><div>${esc(c.urdu)}</div></div><div class="panel"><b>Types / Forms — اقسام</b><p>${esc(c.types)}</p></div><div class="ex"><b>Easy Examples — آسان مثال</b><div class="en">${esc(c.example)}</div></div><div class="panel"><b>Practice — مشق</b><p>${esc(c.practice)}</p><p class="muted">کاپی میں اپنا جواب لکھیں، پھر اگلے باب کی طرف جائیں۔</p></div><div class="row"><button class="btn alt" onclick="lesson(${i},${Math.max(0,j-1)})">پچھلا باب</button><button class="btn" onclick="lesson(${i},${Math.min(DATA.levels[i].chapters.length-1,j+1)})">اگلا باب</button></div></section>`}
-function startLevelTest(i){quiz={mode:'level',level:i,qs:DATA.tests[i],at:0,score:0,done:false};showQ()}
-function startFinal(){let all=DATA.tests.flat();for(let i=all.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}quiz={mode:'final',level:-1,qs:all.slice(0,100),at:0,score:0,done:false};showQ()}
-function showQ(){let q=quiz.qs[quiz.at];app.innerHTML=`<button class="back" onclick="home()">← ہوم</button><div class="row"><b>${quiz.mode==='final'?'Final Grand Test':'Level '+(quiz.level+1)+' Mock Test'}</b><span>${quiz.at+1}/${quiz.qs.length}</span></div><div class="progress"><i style="width:${quiz.at/quiz.qs.length*100}%"></i></div><section class="panel"><h2 class="en">${esc(q[0])}</h2>${q[1].map((o,k)=>`<button class="opt" onclick="answer(${k})">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join('')}<p id="feedback"></p><button class="btn" id="next" style="display:none" onclick="nextQ()">اگلا سوال</button></section>`}
-function answer(k){if(quiz.done)return;quiz.done=true;let q=quiz.qs[quiz.at];app.querySelectorAll('.opt').forEach((b,j)=>{if(j===q[2])b.classList.add('ok');else if(j===k)b.classList.add('bad')});if(k===q[2])quiz.score++;document.getElementById('feedback').textContent=k===q[2]?'درست جواب! شاباش۔':'درست جواب: '+q[1][q[2]];document.getElementById('next').style.display='inline-block'}
-function nextQ(){if(quiz.at<quiz.qs.length-1){quiz.at++;quiz.done=false;showQ()}else result()}
-async function result(){let total=quiz.qs.length,pct=Math.round(quiz.score/total*100);try{await api('/api/result',{method:'POST',body:JSON.stringify({kind:quiz.mode,level:quiz.level,score:quiz.score,total})})}catch(e){}app.innerHTML=`<section class="panel"><h2 style="text-align:center">امتحان مکمل ہوگیا!</h2><div class="score">${quiz.score}/${total}</div><p style="text-align:center">Percentage: ${pct}%</p><p style="text-align:center">${pct>=80?'بہت خوب! بہترین کارکردگی۔':pct>=50?'اچھی کوشش! مزید مشق کریں۔':'دوبارہ اسباق پڑھیں اور پھر کوشش کریں۔'}</p><button class="btn full" onclick="home()">ہوم پر واپس جائیں</button></section>`}
-async function makeInvite(){try{let d=await api('/api/admin/invite',{method:'POST',body:'{}'});document.getElementById('inviteResult').innerHTML=`<p>یہ ایک بار استعمال ہونے والا اجازت کوڈ ہے:</p><h2 class="en">${esc(d.code)}</h2><p class="muted">اسے صرف اسی شخص کو دیں جسے آپ اجازت دینا چاہتے ہیں۔</p>`}catch(e){alert(e.message)}}
-async function showUsers(){try{let d=await api('/api/admin/users');document.getElementById('users').innerHTML='<h3>اکاؤنٹس</h3>'+d.users.map(u=>`<div class="panel"><b>${esc(u.email)}</b> · ${esc(u.status)} ${u.role==='admin'?'· Admin':''} ${u.role!=='admin'&&u.status==='active'?`<button class="btn danger" onclick="revoke('${u.id}')">اجازت ختم کریں</button>`:''}</div>`).join('')}catch(e){alert(e.message)}}
-async function revoke(id){if(!confirm('کیا اس صارف کی اجازت ختم کرنی ہے؟'))return;try{await api('/api/admin/revoke',{method:'POST',body:JSON.stringify({userId:id})});showUsers()}catch(e){alert(e.message)}}
-boot();if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+const app=document.getElementById('app');
+function getUsers(){return JSON.parse(localStorage.getItem('asif_users')||'{}')}
+function saveUsers(u){localStorage.setItem('asif_users',JSON.stringify(u))}
+
+function authScreen(msg=''){
+  app.innerHTML=`<div class="panel"><h2>خوش آمدید</h2><p>اپنا اکاؤنٹ بنائیں یا لاگ ان کریں۔ ایک بار لاگ ان کریں گے تو دوبارہ نہیں مانگے گا۔</p>
+  ${msg?`<p style="color:red">${msg}</p>`:''}
+  <label>ای میل</label><input id="email" type="email" placeholder="name@example.com">
+  <label>پاس ورڈ</label><input id="password" type="password" placeholder="Password">
+  <button class="btn" onclick="login()">لاگ ان کریں</button><br><br>
+  <button class="btn" style="background:#16834b" onclick="signup()">نیا اکاؤنٹ بنائیں - Sign Up</button></div>`;
+}
+function signup(){
+  let e=document.getElementById('email').value.trim(), p=document.getElementById('password').value;
+  if(!e||!p) return authScreen('ای میل اور پاس ورڈ لکھیں');
+  let u=getUsers();
+  if(u[e]) return authScreen('یہ ای میل پہلے سے موجود ہے، لاگ ان کریں');
+  u[e]=p; saveUsers(u);
+  localStorage.setItem('asif_session',e);
+  home(e);
+}
+function login(){
+  let e=document.getElementById('email').value.trim(), p=document.getElementById('password').value;
+  let u=getUsers();
+  if(u[e] && u[e]===p){ localStorage.setItem('asif_session',e); home(e); }
+  else authScreen('ای میل یا پاس ورڈ غلط ہے۔ پہلے Sign Up کریں');
+}
+function logout(){ localStorage.removeItem('asif_session'); authScreen('آپ لاگ آؤٹ ہو گئے۔ نیا بندہ اپنا اکاؤنٹ بنا سکتا ہے۔'); }
+
+function home(email){
+  app.innerHTML=`<div class="panel"><b>السلام علیکم، ${email}</b><br><button onclick="logout()" style="margin-top:10px">لاگ آؤٹ - نیا بندہ آئے تو یہ دبائیں</button></div>
+  <div class="panel"><h2>آپ کی ڈیجیٹل گرامر کتاب</h2>
+  <div class="chapter"><b>1. Noun - اسم</b><p>کسی شخص، جگہ یا چیز کے نام کو Noun کہتے ہیں۔ مثال: Ali, Peshawar, Book</p></div>
+  <div class="chapter"><b>2. Verb - فعل</b><p>کام بتانے والے لفظ کو Verb کہتے ہیں۔ مثال: go, eat, read</p></div>
+  <div class="chapter"><b>3. Adjective - صفت</b><p>خوبی بتانے والے لفظ کو Adjective کہتے ہیں۔ مثال: big, good, fast</p></div>
+  <div class="chapter"><b>4. Tense - زمانہ</b><p>کام کا وقت بتاتا ہے۔ Past, Present, Future</p></div>
+  </div>`;
+}
+let s=localStorage.getItem('asif_session');
+if(s && getUsers()[s]) home(s); else authScreen();
 </script></body></html>
