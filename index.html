@@ -1,73 +1,172 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f766e">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASIF DIGITAL GRAMMAR</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f0fdfa;font-family:system-ui;line-height:1.7}
-header{background:linear-gradient(135deg,#0f766e,#16a34a,#eab308);color:#fff;padding:18px;text-align:center;border-radius:0 0 28px 28px}
-.logo{width:78px;height:78px;background:#fff;border-radius:20px;margin:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:38px}
-.logo img{width:100%;height:100%;object-fit:cover}
-.wrap{max-width:900px;margin:auto;padding:14px}
-.card{background:#fff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #0001}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.square{border-radius:20px;padding:18px;text-align:center;color:#fff;cursor:pointer;min-height:135px;display:flex;flex-direction:column;justify-content:center}
-.square b{font-size:17px}.square span{font-size:12px;opacity:.9}
-.bar{height:12px;background:#e5e7eb;border-radius:20px;overflow:hidden}.fill{height:12px;background:linear-gradient(90deg,#16a34a,#eab308)}
-.btn{border:0;border-radius:14px;background:#0f766e;color:#fff;padding:14px;font-weight:800;cursor:pointer;width:100%}
-.btnY{border:0;border-radius:14px;background:#eab308;color:#111;padding:14px;font-weight:800;cursor:pointer;width:100%}
-.btnR{border:0;border-radius:14px;background:#dc2626;color:#fff;padding:14px;font-weight:800;cursor:pointer;width:100%}
-input,textarea,select{display:block;width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;margin:8px 0;font-size:16px}
-.def{background:#fef3c7;padding:13px;border-radius:14px;border-left:6px solid #eab308}
-.formula{background:#dbeafe;padding:13px;border-radius:14px;border-left:6px solid #2563eb}
-.ex{background:#dcfce7;padding:13px;border-radius:14px;border-left:6px solid #16a34a}
-.help{background:#fce7f3;padding:13px;border-radius:14px;border-left:6px solid #db2777}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ddd;padding:13px;border-radius:14px;margin:8px 0;cursor:pointer}
-.opt.ok{background:#bbf7d0}.opt.bad{background:#fecaca}
-.small{font-size:12px;color:#666}.topbtn{background:#fff;color:#0f766e;border:0;padding:9px 14px;border-radius:20px;font-weight:800;cursor:pointer}
-</style></head><body>
-<header><div class="logo"><img src="icon.png" onerror="this.parentElement.innerHTML='🎓'"></div><div style="font-size:25px;font-weight:900">ASIF DIGITAL GRAMMAR</div><div style="font-size:13px">Complete English + Urdu Grammar • Professional • Colourful</div><div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="topbtn" onclick="installApp()">⬇ Install App</button><button class="topbtn" onclick="goHome()">🏠 Home</button><button class="topbtn" onclick="logout()">Logout</button></div></header>
-<main class="wrap"><div id="app"></div></main>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f0f4ff;color:#222}
+header{background:linear-gradient(135deg,#1a237e,#3949ab);color:#fff;text-align:center;padding:22px 12px 16px}
+header img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:4px solid #ffd600;background:#fff}
+header h1{margin:10px 0 2px;font-size:24px}
+header p{margin:2px;opacity:.9}
+.card{background:#fff;margin:14px;padding:16px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+input{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#1a237e;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button.gold{background:#ffb300;color:#000}
+.hidden{display:none}
+.lesson{border:1px solid #e0e0e0;border-radius:10px;padding:12px;margin:10px 0}
+.small{font-size:13px;color:#555}
+.lock{background:#fff3cd;padding:14px;border-radius:12px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- TOP PROFILE -->
+<header>
+<img src="profile.jpg" onerror="this.src='https://via.placeholder.com/92?text=ASIF'" alt="Asif Shalmani">
+<h1>ASIF DIGITAL GRAMMAR</h1>
+<p>By Muhammad Asif Shalmani - Peshawar</p>
+<p>Complete English + Urdu Grammar | Fees Only Rs 250</p>
+</header>
+
+<!-- AUTH -->
+<div class="card" id="authCard">
+<h2>Sign Up / Login</h2>
+<input id="uName" placeholder="Full Name">
+<input id="uDistrict" placeholder="District - e.g. Peshawar">
+<input id="uEmail" placeholder="Email">
+<input id="uPass" type="password" placeholder="Password">
+<button onclick="signup()">Create Account & Start - 10 Min Free</button>
+<p class="small">10 Minutes Free Trial ke baad Rs 250 Easypaisa se pay karna hoga.</p>
+</div>
+
+<!-- APP -->
+<div class="card hidden" id="appCard">
+<h2>Welcome <span id="showName"></span> 👋</h2>
+<p>Free Time Left: <b id="timer">10:00</b> | Status: <b id="statusText">FREE TRIAL</b></p>
+<div class="lesson"><h3>1. Present Simple</h3><p><b>Urdu:</b> Main school jata hoon.</p><p><b>English:</b> I go to school.</p><p><b>Formula:</b> Subject + Verb (s/es) + Object</p></div>
+<div class="lesson"><h3>2. Past Simple</h3><p><b>Urdu:</b> Main school gaya.</p><p><b>English:</b> I went to school.</p><p><b>Formula:</b> Subject + Verb 2nd Form + Object</p></div>
+<div class="lesson"><h3>3. Future Simple</h3><p><b>Urdu:</b> Main school jaunga.</p><p><b>English:</b> I will go to school.</p><p><b>Formula:</b> Subject + will + Verb + Object</p></div>
+<div class="lesson"><h3>4. Test - Translate</h3><p>Wo cricket khelta hai. = ?</p><p>Answer: He plays cricket.</p></div>
+<div id="payBox" class="lock hidden">
+<h3>🔒 Trial Khatam - Fees Rs 250</h3>
+<p>Easypaisa: <b>03319793741</b> - Muhammad Asif</p>
+<p>Paise bhej kar neeche Transaction ID likh dein.</p>
+<input id="txnId" placeholder="Easypaisa Transaction ID">
+<button class="gold" onclick="submitPay()">I Paid - Send For Approval</button>
+<p class="small">Admin approve karega to app unlock ho jayega.</p>
+</div>
+<button onclick="logout()">Logout</button>
+</div>
+
+<!-- HIDDEN ADMIN - Only shows with ?admin -->
+<div class="card hidden" id="adminCard">
+<h2>🔐 Admin Panel - Private</h2>
+<p class="small">Sirf asifshalmani741@gmail.com ke liye. Ye kisi aur ko nazar nahi aayega.</p>
+<div id="adminLogin">
+<input id="aEmail" placeholder="Admin Email">
+<input id="aPass" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Open Admin</button>
+<button class="gold" onclick="setFirstPassword()">First Time? Set My Password</button>
+<p class="small">Pehli baar: Email likhein + Naya Password likhein + Set My Password dabayein. Password sirf aapke mobile me rahega.</p>
+</div>
+<div id="adminMain" class="hidden">
+<h3>All Users</h3>
+<div id="userList"></div>
+<h3>Change My Password</h3>
+<input id="newPass" type="password" placeholder="Naya Password Likhein">
+<button onclick="changePassword()">Change Password</button>
+<p class="small">Password sirf aap badal sakte hain. Koi aur nahi.</p>
+<button onclick="logout()">Logout Admin</button>
+</div>
+</div>
+
 <script>
-let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
-function installApp(){if(deferredPrompt)deferredPrompt.prompt();else alert('Chrome > 3 dots > Install app / Add to Home screen')}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
-const ADMIN_PASS='Asif123';const FEE=250;
-function getUsers(){return JSON.parse(localStorage.getItem('adg_users')||'{}')}function saveUsers(u){localStorage.setItem('adg_users',JSON.stringify(u))}
-function getStats(){return JSON.parse(localStorage.getItem('adg_stats')||'{"done":0,"correct":0,"xp":0}')}function saveStats(s){localStorage.setItem('adg_stats',JSON.stringify(s))}
-function getUnlocked(){return JSON.parse(localStorage.getItem('adg_unlocked')||'[]')}function saveUnlocked(u){localStorage.setItem('adg_unlocked',JSON.stringify(u))}
-function getFB(){return JSON.parse(localStorage.getItem('adg_fb')||'[]')}function saveFB(f){localStorage.setItem('adg_fb',JSON.stringify(f))}
-const app=document.getElementById('app');
-function authScreen(m=''){app.innerHTML=`<div class="card"><h2>Welcome - ASIF DIGITAL GRAMMAR</h2><p>Please Sign Up with Correct Name + District</p>${m?`<p style="color:red">${m}</p>`:''}<input id="fullName" placeholder="Correct Name - Example: Muhammad Asif"><input id="district" placeholder="District Name - Example: Peshawar"><input id="email" placeholder="Email - example: ali@gmail.com"><input id="password" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><br><br><button class="btnY" onclick="signup()">New Account - Sign Up</button><hr><b>Forgot / Change Password?</b><input id="newPass" placeholder="New Password"><button class="btn" onclick="changePass()">Change Password</button><p class="small">Security: Only Asif can change content. Admin Panel is Password Protected.</p></div>`}
-function signup(){let n=fullName.value.trim(),d=district.value.trim(),e=email.value.trim().toLowerCase(),p=password.value;if(!n||!d||!e||!p)return authScreen('Please fill Name, District, Email and Password - All 4');let u=getUsers();if(u[e])return authScreen('Already exists, please Login');u[e]={p,name:n,district:d,joined:Date.now(),lastSeen:Date.now(),studied:0};saveUsers(u);localStorage.setItem('adg_session',e);localStorage.setItem('adg_start',Date.now());home(e)}
-function login(){let e=email.value.trim().toLowerCase(),p=password.value;let u=getUsers();if(u[e]&&u[e].p===p){u[e].lastSeen=Date.now();saveUsers(u);localStorage.setItem('adg_session',e);if(!localStorage.getItem('adg_start'))localStorage.setItem('adg_start',Date.now());home(e)}else authScreen('Wrong Email / Password. First Sign Up')}
-function changePass(){let e=email.value.trim().toLowerCase(),np=newPass.value;if(!e||!np)return authScreen('Write Email and New Password');let u=getUsers();if(!u[e])return authScreen('First Sign Up');u[e].p=np;saveUsers(u);authScreen('Password Changed! Now Login')}
-function logout(){localStorage.removeItem('adg_session');authScreen('Logged out')}
-function goHome(){let s=localStorage.getItem('adg_session');if(s)home(s);else authScreen()}
-function isLocked(){let e=localStorage.getItem('adg_session');let un=getUnlocked();if(un.includes(e))return false;let start=parseInt(localStorage.getItem('adg_start')||Date.now());return (Date.now()-start)/60000>10}
-function home(e){let s=getStats();let pct=s.done?Math.round(s.correct/s.done*100):0;let xpPct=Math.min(100,Math.round(s.xp/100*100));let lock=isLocked();let u=getUsers();let me=u[e]||{};app.innerHTML=`<div class="card"><b>👋 Welcome:</b> ${me.name||e}<br><b>District:</b> ${me.district||''}<br><b>Email:</b> ${e}<br><b>Progress Today:</b> ${s.correct} Correct / ${s.done} MCQs - ${pct}%<div class="bar"><div class="fill" style="width:${xpPct}%"></div></div><b>XP:</b> ${s.xp} / 100 XP • <b>Status:</b> ${lock?'🔒 LOCKED - Please Pay Fee':'✅ Free Trial - 10 Minutes'}</div>${lock?`<div class="card" style="border:2px solid #dc2626;text-align:center"><h2>🔒 Your Free Trial Finished</h2><p>To continue Complete Grammar, please pay <b>Rs ${FEE} Only</b></p><button class="btn" onclick="payFee()">💳 Pay Rs 250 with Easypaisa</button><p class="small">After payment, send screenshot on WhatsApp: 03319793741. Admin will Unlock you.<br>If you are poor, Admin can Unlock you FREE.</p><textarea id="payProof" placeholder="Write your Easypaisa Transaction ID here after payment..."></textarea><button class="btnY" onclick="sendProof()">Send Payment Proof to Admin</button></div>`:`<div class="card"><b>📚 Choose Grammar - Complete</b><p>Square Cards - Tap any Level</p><div class="grid"><div class="square" style="background:#16a34a" onclick="chooseLang('ENG')"><b>📘 ENGLISH GRAMMAR</b><span>Complete • 14 Levels</span></div><div class="square" style="background:#2563eb" onclick="chooseLang('URD')"><b>📗 URDU GRAMMAR</b><span>Mukammal • 12 Levels</span></div><div class="square" style="background:#db2777" onclick="startFinal()"><b>🏆 FINAL TEST</b><span>100 MCQs</span></div><div class="square" style="background:#eab308;color:#111" onclick="startDaily()"><b>📅 TODAY TEST</b><span>10 MCQs - Colourful</span></div></div></div><div class="card"><b>📞 Contact - Professional</b><p>Email: <b>asifshalmani741@gmail.com</b><br>WhatsApp: <b>03319793741</b><br><a href="https://wa.me/923319793741" style="color:#0f766e;font-weight:800">Chat on WhatsApp →</a></p><textarea id="fbText" placeholder="Your feedback..."></textarea><button class="btn" onclick="sendFB()">Send Feedback</button></div><div class="card"><b>🔐 Admin Panel - Only Asif</b><p>Only Admin can open. Protected by Admin Password.</p><input id="adminPass" type="password" placeholder="Admin Password"><button class="btnR" onclick="showAdmin()">Open Admin Panel</button></div>`}`}
-function payFee(){window.location.href='https://wa.me/923339371725?text='+encodeURIComponent('Assalam o Alaikum, I want to pay Rs 250 Fee for ASIF DIGITAL GRAMMAR. My Email: '+localStorage.getItem('adg_session'))}
-function sendProof(){let t=payProof.value.trim();if(!t)return alert('Write Transaction ID');let f=getFB();f.push(localStorage.getItem('adg_session')+' - PAYMENT PROOF: '+t);saveFB(f);alert('Proof sent to Admin. Admin will Unlock you soon.');goHome()}
-function sendFB(){let t=fbText.value.trim();if(!t)return alert('Write feedback');let f=getFB();f.push(localStorage.getItem('adg_session')+': '+t);saveFB(f);alert('Thanks! Feedback saved.');goHome()}
-function showAdmin(){if(adminPass.value!==ADMIN_PASS)return alert('Wrong Admin Password. Only Asif can open.');let u=getUsers();let fb=getFB();let un=getUnlocked();app.innerHTML=`<button onclick="goHome()">← Home</button><div class="card"><h2>👑 Admin Panel - Asif Only</h2><b>Total Students:</b> ${Object.keys(u).length}<br><b>Unlocked:</b> ${un.length}<hr><b>All Students:</b><br>${Object.keys(u).map(k=>`<div style="border:1px solid #ddd;border-radius:12px;padding:10px;margin:8px 0"><b>Name:</b> ${u[k].name||'No Name'}<br><b>District:</b> ${u[k].district||''}<br><b>Email:</b> ${k}<br><b>Joined:</b> ${new Date(u[k].joined).toLocaleDateString()}<br><b>Studied:</b> ${u[k].studied||0} MCQs<br><b>Status:</b> ${un.includes(k)?'✅ UNLOCKED':'🔒 LOCKED'}<br><b>Fee:</b> Rs 250</div>`).join('')||'No student'}<hr><b>Unlock Student:</b><input id="unlockEmail" placeholder="Student Email"><button class="btn" onclick="unlockStudent()">✅ Unlock This Student - FREE / PAID</button><hr><b>Feedback + Payment Proofs:</b><br>${fb.map(f=>f).join('<br>')||'No feedback'}<br><br><button class="btn" onclick="goHome()">Home</button></div>`}
-function unlockStudent(){let e=unlockEmail.value.trim().toLowerCase();let un=getUnlocked();if(!un.includes(e))un.push(e);saveUnlocked(un);alert(e+' Unlocked!');goHome()}
-const TENSE_DATA={
-present:[{name:'Present Indefinite',help:'do / does',formula:'Subject + Verb 1st Form + s/es + Object',ex:['He plays cricket.','She reads a book.','They go to school daily.','I eat mango.','Ali writes a letter.','We play football.','She sings a song.']},{name:'Present Continuous',help:'is / am / are + ing',formula:'Subject + is/am/are + Verb + ing + Object',ex:['He is playing cricket.','She is reading now.','They are going to school.','I am eating mango.','Ali is writing a letter.','We are playing now.','She is singing.']},{name:'Present Perfect',help:'has / have',formula:'Subject + has/have + Verb 3rd Form + Object',ex:['He has played cricket.','She has read a book.','They have gone to school.','I have eaten mango.','Ali has written a letter.','We have played.','She has sung a song.']},{name:'Present Perfect Continuous',help:'has/have been + ing',formula:'Subject + has/have been + Verb + ing + since/for',ex:['He has been playing since morning.','She has been reading for 2 hours.','They have been going since Monday.','I have been eating since 1pm.','Ali has been writing for 1 hour.','We have been playing since evening.','She has been singing for 30 minutes.']}],
-past:[{name:'Past Indefinite',help:'Verb 2nd Form',formula:'Subject + Verb 2nd Form + Object',ex:['He played yesterday.','She read a book.','They went to school.','I ate mango.','Ali wrote a letter.','We played football.','She sang a song.']},{name:'Past Continuous',help:'was / were + ing',formula:'Subject + was/were + Verb + ing + Object',ex:['He was playing then.','She was reading at night.','They were going to school.','I was eating mango.','Ali was writing a letter.','We were playing.','She was singing.']},{name:'Past Perfect',help:'had',formula:'Subject + had + Verb 3rd Form + Object',ex:['He had played before I came.','She had read before exam.','They had gone before rain.','I had eaten before lunch.','Ali had written before teacher came.','We had played before dark.','She had sung before party.']},{name:'Past Perfect Continuous',help:'had been + ing',formula:'Subject + had been + Verb + ing + since/for',ex:['He had been playing for 2 hours.','She had been reading since morning.','They had been going for 1 hour.','I had been eating for 30 min.','Ali had been writing since 9am.','We had been playing since evening.','She had been singing for 1 hour.']}],
-future:[{name:'Future Indefinite',help:'will / shall',formula:'Subject + will/shall + Verb 1st Form + Object',ex:['He will play tomorrow.','She will read a book.','They will go to school.','I will eat mango.','Ali will write a letter.','We will play football.','She will sing a song.']},{name:'Future Continuous',help:'will be + ing',formula:'Subject + will be + Verb + ing + Object',ex:['He will be playing tomorrow.','She will be reading at night.','They will be going to school.','I will be eating mango.','Ali will be writing a letter.','We will be playing.','She will be singing.']},{name:'Future Perfect',help:'will have',formula:'Subject + will have + Verb 3rd Form + Object',ex:['He will have played before evening.','She will have read before exam.','They will have gone before rain.','I will have eaten before lunch.','Ali will have written before teacher comes.','We will have played before dark.','She will have sung before party.']},{name:'Future Perfect Continuous',help:'will have been + ing',formula:'Subject + will have been + Verb + ing + since/for',ex:['He will have been playing for 2 hours.','She will have been reading since morning.','They will have been going for 1 hour.','I will have been eating for 30 min.','Ali will have been writing since 9am.','We will have been playing since evening.','She will have been singing for 1 hour.']}]}
-function tenseBlock(arr,title){return arr.map((t,i)=>`<div class="card"><h3 style="color:#db2777">${title} - ${i+1}. ${t.name}</h3><div class="def"><b>🌈 Definition:</b> ${t.name} shows time and action.</div><div class="help"><b>🤝 Helping Verb:</b> ${t.help}</div><div class="formula"><b>📐 Formula:</b> ${t.formula}</div><div class="ex"><b>✍️ Examples - 7:</b><br>${t.ex.map((e,j)=>(j+1)+'. '+e).join('<br>')}</div><textarea id="w${title}${i}" placeholder="Write your sentence for ${t.name}..."></textarea><button class="btnY" onclick="checkW('w${title}${i}')">Check My Written Sentence - Auto Check</button><p id="f${title}${i}"></p></div>`).join('')}
-function checkW(id){let t=document.getElementById(id).value.trim();let el=document.getElementById('f'+id);if(t.split(' ').length<3){el.innerHTML='❌ Sentence is short. Write bigger sentence.';return}el.innerHTML='✅ Excellent! Correct! +5 XP';let s=getStats();s.xp+=5;saveStats(s);let u=getUsers();let e=localStorage.getItem('adg_session');if(u[e]){u[e].studied=(u[e].studied||0)+1;saveUsers(u)}}
-function chooseLang(l){let list=l==='ENG'?['Noun','Pronoun','Verb','Adjective','Adverb','Preposition','Conjunction','Article','Sentence','Active Passive','Direct Indirect','Present Tense - 4 Tenses','Past Tense - 4 Tenses','Future Tense - 4 Tenses']:['Ism','Zameer','Fail','Sifat','Harf','Jumla','Fail Haal - 4 Tenses','Fail Maazi - 4 Tenses','Fail Mustaqbil - 4 Tenses','Ism Marfa / Nakra','Mutradif / Mutazad','Mazmoon / Letter'];app.innerHTML=`<button onclick="goHome()">← Home</button><h2>${l==='ENG'?'📘 ENGLISH GRAMMAR - Complete':'📗 URDU GRAMMAR - Mukammal'}</h2><div class="grid">${list.map((c,i)=>`<div class="square" style="background:${['#16a34a','#2563eb','#db2777','#eab308','#0f766e','#7c3aed','#dc2626','#0891b2','#ea580c','#65a30d','#9333ea','#14b8a6','#f97316','#84cc16'][i%14]}" onclick="openChap('${l}',${i})"><b>${c}</b><span>Tap to Open • Colourful</span></div>`).join('')}</div>`}
-function openChap(lang,i){let title='';let body='';if(lang==='ENG'){if(i<9){let topics=[['Noun','Name of person, place, thing or idea.','Common: Boy | Proper: Ali | Collective: Team | Material: Gold | Abstract: Honesty'],['Pronoun','Used in place of Noun.','He, She, It, They, We, You, I, This, That'],['Verb','Shows action or state.','Go, Eat, Read, Play, Write, Is, Am, Are'],['Adjective','Describes a Noun.','Good, Big, Tall, Five, Beautiful'],['Adverb','Describes a Verb.','Slowly, Fast, Quickly, Daily'],['Preposition','Shows relation.','In, On, At, To, From, With'],['Conjunction','Joins words / sentences.','And, But, Or, Because'],['Article','A, An, The are Articles.','A boy, An apple, The sun'],['Sentence','Group of words with complete sense.','Statement, Question, Order, Exclamation']][i];title=topics[0];body=`<div class="def"><b>🌈 Definition:</b> ${topics[1]}</div><div class="formula"><b>Types:</b> ${topics[2]}</div><div class="ex"><b>Examples - 7:</b><br>1. Ali is a good boy.<br>2. She reads a book.<br>3. They go to school.<br>4. He plays cricket.<br>5. Book is on table.<br>6. Honesty is best policy.<br>7. Gold is costly.</div>`}else if(i===9){title='Active / Passive Voice';body=`<div class="def"><b>Definition:</b> Active: Subject does action. Passive: Object becomes Subject.</div><div class="formula"><b>Formula:</b> He writes a letter. | A letter is written by him.</div><div class="ex"><b>Examples:</b><br>1. He eats mango - Mango is eaten by him.<br>2. She reads book - Book is read by her.<br>3. They play cricket - Cricket is played by them.</div>`}else if(i===10){title='Direct / Indirect Speech';body=`<div class="def"><b>Definition:</b> Direct: He said, "I am happy." Indirect: He said that he was happy.</div><div class="ex"><b>Examples:</b><br>1. Ali said, "I go" - Ali said that he went.<br>2. She said, "I read" - She said that she read.</div>`}else if(i===11){title='Present Tense - Complete (4 Tenses)';body=tenseBlock(TENSE_DATA.present,'Present')}else if(i===12){title='Past Tense - Complete (4 Tenses)';body=tenseBlock(TENSE_DATA.past,'Past')}else if(i===13){title='Future Tense - Complete (4 Tenses)';body=tenseBlock(TENSE_DATA.future,'Future')}}else{let ur=[['Ism','Kisi shakhs, jagah ya cheez ke naam ko Ism kehte hain.','Ism Marfa: Ali | Ism Nakra: Ladka'],['Zameer','Ism ki jagah ane wale lafz ko Zameer kehte hain.','Main, Tum, Wo, Ye, Hum, Aap'],['Fail','Kaam batane wale lafz ko Fail kehte hain.','Khana, Peena, Jana, Parhna, Likhna'],['Sifat','Ism ki khoobi batane wale lafz ko Sifat kehte hain.','Acha, Bara, Lamba, Khoobsurat'],['Harf','Do lafzon ko jorne wala lafz.','Mein, Par, Se, Tak, Ko'],['Jumla','Poora matlab dene wale lafzon ka giroh Jumla kehlata hai.','Khabria, Sawalia, Hukmia, Fajaia'],['Fail Haal','Jo kaam ab ho raha hai ya roz hota hai.','Haal Mutlaq: Wo khelta hai | Haal Jari: Wo khel raha hai'],['Fail Maazi','Jo kaam guzar gaya.','Maazi Mutlaq: Wo khela | Maazi Jari: Wo khel raha tha'],['Fail Mustaqbil','Jo kaam aage hoga.','Mustaqbil: Wo khele ga | Wo jaye ga'],['Ism Marfa / Nakra','Marfa: Khas naam | Nakra: Aam naam.','Ali - Ladka, Peshawar - Sheher'],['Mutradif / Mutazad','Mutradif: Same meaning | Mutazad: Opposite.','Khush - Maghmoom, Din - Raat'],['Mazmoon / Letter','Mazmoon likhne ka tareeqa.','Tameed, Wajah, Natija']][i];title=ur[0];body=`<div class="def"><b>🌈 Definition:</b> ${ur[1]}</div><div class="formula"><b>Types:</b> ${ur[2]}</div><div class="ex"><b>Examples - 7:</b><br>1. Ali acha ladka hai.<br>2. Wo parhta hai.<br>3. Hum school jate hain.<br>4. Kitab mez par hai.<br>5. Wo khelta hai.<br>6. Main khata hoon.<br>7. Peshawar ek sheher hai.</div>`;if(i===6)body+=tenseBlock(TENSE_DATA.present,'Present-Urdu');if(i===7)body+=tenseBlock(TENSE_DATA.past,'Past-Urdu');if(i===8)body+=tenseBlock(TENSE_DATA.future,'Future-Urdu')}app.innerHTML=`<button onclick="chooseLang('${lang}')">← Back</button><div class="card"><h2>${title}</h2>${body}<hr><button class="btnY" onclick="startChapTest('${title}')">📝 Test of This Chapter - 10 MCQs Colourful</button></div>`}
-let quiz=null;
-function makeQs(t){return Array.from({length:10},(_,i)=>[t+' - Q'+(i+1)+': Which is correct?', ['Correct definition / formula from lesson','Wrong option','Wrong option'],0])}
-function startChapTest(t){quiz={qs:makeQs(t),at:0,score:0,done:false,title:t+' Test'};showQ()}
-function startFinal(){let all=[];for(let i=0;i<10;i++)all.push(...makeQs('Final'));quiz={qs:all.slice(0,100),at:0,score:0,done:false,title:'Final Test - 100 MCQs'};showQ()}
-function startDaily(){quiz={qs:makeQs('Today Test'),at:0,score:0,done:false,title:'Today Test'};showQ()}
-function showQ(){let q=quiz.qs[quiz.at];app.innerHTML=`<button onclick="goHome()">← Home</button><div><b>${quiz.title}</b> - ${quiz.at+1}/${quiz.qs.length}</div><div class="card"><h3>${q[0]}</h3>${q[1].map((o,k)=>`<button class="opt" onclick="answer(${k})">${String.fromCharCode(65+k)}. ${o}</button>`).join('')}<p id="fb"></p><button class="btn" id="next" style="display:none" onclick="nextQ()">Next Question</button></div>`}
-function answer(k){if(quiz.done)return;quiz.done=true;let q=quiz.qs[quiz.at];document.querySelectorAll('.opt').forEach((b,j)=>{if(j===q[2])b.classList.add('ok');else if(j===k)b.classList.add('bad')});if(k===q[2])quiz.score++;let s=getStats();s.done++;if(k===q[2]){s.correct++;s.xp+=5}saveStats(s);let u=getUsers();let e=localStorage.getItem('adg_session');if(u[e]){u[e].studied=(u[e].studied||0)+1;saveUsers(u)}document.getElementById('fb').textContent=k===q[2]?'Correct! +5 XP':'Correct Answer: '+q[1][q[2]];document.getElementById('next').style.display='block'}
-function nextQ(){if(quiz.at<quiz.qs.length-1){quiz.at++;quiz.done=false;showQ()}else{let t=quiz.qs.length,p=Math.round(quiz.score/t*100);let cert=p>=50?`<div class="card" style="text-align:center;border:3px solid #eab308"><h2>🏆 CERTIFICATE</h2><p>ASIF DIGITAL GRAMMAR</p><h3>${localStorage.getItem('adg_session')}</h3><p>${quiz.title} - ${quiz.score}/${t} - ${p}%</p><button class="btn" onclick="shareCert('${quiz.title} - ${quiz.score}/${t}')">📤 Share Certificate</button></div>`:'';app.innerHTML=`<div class="card" style="text-align:center"><h2>Test Complete!</h2><h1>${quiz.score}/${t}</h1><p>${p}%</p><button class="btn" onclick="goHome()">Home</button></div>${cert}`}}
-function shareCert(txt){if(navigator.share)navigator.share({title:'ASIF DIGITAL GRAMMAR',text:'I got '+txt});else alert(txt)}
-let s=localStorage.getItem('adg_session');if(s&&getUsers()[s])home(s);else authScreen();
-</script></body></html>
+const ADMIN_EMAIL = "asifshalmani741@gmail.com";
+let users = JSON.parse(localStorage.getItem("adg_users")||"[]");
+let current = JSON.parse(localStorage.getItem("adg_current")||"null");
+let trialEnd = localStorage.getItem("adg_trial_end");
+
+// Show Admin ONLY if ?admin in link - hidden for others
+if(location.search.includes("admin")){ document.getElementById("adminCard").classList.remove("hidden"); }
+
+function signup(){
+  let name=document.getElementById("uName").value.trim();
+  let dist=document.getElementById("uDistrict").value.trim();
+  let email=document.getElementById("uEmail").value.trim().toLowerCase();
+  let pass=document.getElementById("uPass").value;
+  if(!name||!email||!pass){alert("Name, Email, Password zaroori hai");return;}
+  if(!users.find(u=>u.email===email)){
+    users.push({name,district:dist,email,pass,paid:false,txn:"",time:new Date().toLocaleString()});
+    localStorage.setItem("adg_users",JSON.stringify(users));
+  }
+  current={name,district:dist,email};
+  localStorage.setItem("adg_current",JSON.stringify(current));
+  if(!trialEnd){ trialEnd=Date.now()+10*60*1000; localStorage.setItem("adg_trial_end",trialEnd); }
+  showApp();
+}
+function showApp(){
+  if(!current) return;
+  document.getElementById("authCard").classList.add("hidden");
+  document.getElementById("appCard").classList.remove("hidden");
+  document.getElementById("showName").innerText=current.name;
+  startTimer();
+}
+function startTimer(){
+  let me=users.find(u=>u.email===current.email);
+  if(me && me.paid){ document.getElementById("statusText").innerText="PAID - UNLOCKED"; document.getElementById("timer").innerText="Unlimited"; return; }
+  setInterval(()=>{
+    let left=Math.floor((trialEnd-Date.now())/1000);
+    if(left<=0){ document.getElementById("timer").innerText="00:00"; document.getElementById("payBox").classList.remove("hidden"); document.getElementById("statusText").innerText="LOCKED"; }
+    else{ let m=Math.floor(left/60), s=left%60; document.getElementById("timer").innerText=m+":"+(s<10?"0"+s:s); }
+  },1000);
+}
+function submitPay(){
+  let txn=document.getElementById("txnId").value.trim();
+  if(!txn){alert("Transaction ID likhein");return;}
+  let me=users.find(u=>u.email===current.email);
+  if(me){ me.txn=txn; localStorage.setItem("adg_users",JSON.stringify(users)); alert("Request bhej di gayi. Admin approve karega."); }
+}
+function logout(){ localStorage.removeItem("adg_current"); location.reload(); }
+
+// ADMIN LOGIC - Password sirf user ke mobile me, localStorage me
+function setFirstPassword(){
+  let email=document.getElementById("aEmail").value.trim().toLowerCase();
+  let pass=document.getElementById("aPass").value;
+  if(email!==ADMIN_EMAIL){ alert("Sirf Admin Email allowed hai"); return; }
+  if(!pass||pass.length<4){ alert("4 se zyada ka password likhein"); return; }
+  localStorage.setItem("adg_admin_pass",pass);
+  alert("Password Set Ho Gaya! Ab dobara Login karein. Ye password sirf aapko pata hai.");
+}
+function adminLogin(){
+  let email=document.getElementById("aEmail").value.trim().toLowerCase();
+  let pass=document.getElementById("aPass").value;
+  let saved=localStorage.getItem("adg_admin_pass");
+  if(email!==ADMIN_EMAIL){ alert("You are not Admin"); return; }
+  if(!saved){ alert("Pehle Set My Password dabayein"); return; }
+  if(pass!==saved){ alert("Wrong Password"); return; }
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("adminMain").classList.remove("hidden");
+  showUsers();
+}
+function showUsers(){
+  let html="";
+  users.forEach((u,i)=>{
+    html+=`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:6px 0"><b>${u.name}</b> - ${u.district}<br>${u.email}<br>Status: ${u.paid?"✅ PAID":"⏳ FREE / PENDING"} | Txn: ${u.txn||"-"}<br><button onclick="approveUser(${i})">Approve / Free Karo</button></div>`;
+  });
+  document.getElementById("userList").innerHTML=html||"Abhi koi user nahi hai";
+}
+function approveUser(i){ users[i].paid=true; localStorage.setItem("adg_users",JSON.stringify(users)); showUsers(); alert("User Unlocked!"); }
+function changePassword(){
+  let np=document.getElementById("newPass").value;
+  if(!np||np.length<4){ alert("Naya password likhein"); return; }
+  localStorage.setItem("adg_admin_pass",np);
+  alert("Password Change Ho Gaya! Naya password sirf aapko pata hai.");
+  document.getElementById("newPass").value="";
+}
+if(current) showApp();
+</script>
+</body>
+</html>
