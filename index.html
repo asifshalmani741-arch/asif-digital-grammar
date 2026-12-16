@@ -1,57 +1,87 @@
 <!doctype html><html lang="ur" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b52">
 <title>ASIF DIGITAL GRAMMAR</title>
 <style>
 body{margin:0;background:#f3f6fb;font-family:system-ui;line-height:1.9}
-header{background:#142b52;color:#fff;padding:20px;text-align:center}
-.wrap{max-width:800px;margin:auto;padding:14px}
+header{background:#142b52;color:#fff;padding:22px 14px 20px;text-align:center;border-radius:0 0 22px 22px}
+.logo{width:74px;height:74px;background:#e7b84b;color:#142b52;border-radius:50%;margin:auto;font-size:42px;font-weight:900;line-height:74px;box-shadow:0 4px 0 #b8860b}
+.wrap{max-width:850px;margin:auto;padding:14px}
 .panel{background:#fff;border-radius:14px;padding:16px;margin:12px 0}
 .btn{border:0;border-radius:10px;background:#2457a6;color:#fff;padding:11px 16px;font-weight:700;cursor:pointer;width:100%}
 input{display:block;width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px}
-.chapter{background:#eef4ff;padding:12px;border-radius:10px;margin:8px 0}
-.en{direction:ltr;text-align:left}
+.chapter{background:#fff;border:1px solid #ddd;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer;width:100%;text-align:right;font-family:inherit}
+.def{background:#eef4ff;padding:12px;border-radius:10px}.ex{background:#effaf3;padding:12px;border-radius:10px}
+.en{direction:ltr;text-align:left}.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ddd;padding:11px;border-radius:10px;margin:8px 0;cursor:pointer}
+.opt.ok{background:#d4edda}.opt.bad{background:#f8d7da}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style></head><body>
-<header><h1>ASIF DIGITAL GRAMMAR</h1><p>Easy English Grammar - آسان اردو وضاحت</p></header>
-<main class="wrap"><div id="app">لوڈ ہو رہا ہے...</div></main>
+<header>
+<div class="logo">A</div>
+<h1 style="margin:8px 0 0">ASIF DIGITAL GRAMMAR</h1>
+<p style="margin:0;color:#e8efff">Level 1-10 · اردو + English · Mock Test + Final Test</p>
+<p style="margin:6px 0 0;background:#e7b84b;color:#142b52;display:inline-block;padding:3px 12px;border-radius:20px;font-weight:700;font-size:13px">📘 آسان گرامر ایپ</p>
+</header>
+<main class="wrap"><div id="app"></div></main>
 <script>
 const app=document.getElementById('app');
 function getUsers(){return JSON.parse(localStorage.getItem('asif_users')||'{}')}
 function saveUsers(u){localStorage.setItem('asif_users',JSON.stringify(u))}
-
-function authScreen(msg=''){
-  app.innerHTML=`<div class="panel"><h2>خوش آمدید</h2><p>اپنا اکاؤنٹ بنائیں یا لاگ ان کریں۔ ایک بار لاگ ان کریں گے تو دوبارہ نہیں مانگے گا۔</p>
-  ${msg?`<p style="color:red">${msg}</p>`:''}
-  <label>ای میل</label><input id="email" type="email" placeholder="name@example.com">
-  <label>پاس ورڈ</label><input id="password" type="password" placeholder="Password">
-  <button class="btn" onclick="login()">لاگ ان کریں</button><br><br>
-  <button class="btn" style="background:#16834b" onclick="signup()">نیا اکاؤنٹ بنائیں - Sign Up</button></div>`;
-}
-function signup(){
-  let e=document.getElementById('email').value.trim(), p=document.getElementById('password').value;
-  if(!e||!p) return authScreen('ای میل اور پاس ورڈ لکھیں');
-  let u=getUsers();
-  if(u[e]) return authScreen('یہ ای میل پہلے سے موجود ہے، لاگ ان کریں');
-  u[e]=p; saveUsers(u);
-  localStorage.setItem('asif_session',e);
-  home(e);
-}
-function login(){
-  let e=document.getElementById('email').value.trim(), p=document.getElementById('password').value;
-  let u=getUsers();
-  if(u[e] && u[e]===p){ localStorage.setItem('asif_session',e); home(e); }
-  else authScreen('ای میل یا پاس ورڈ غلط ہے۔ پہلے Sign Up کریں');
-}
-function logout(){ localStorage.removeItem('asif_session'); authScreen('آپ لاگ آؤٹ ہو گئے۔ نیا بندہ اپنا اکاؤنٹ بنا سکتا ہے۔'); }
-
-function home(email){
-  app.innerHTML=`<div class="panel"><b>السلام علیکم، ${email}</b><br><button onclick="logout()" style="margin-top:10px">لاگ آؤٹ - نیا بندہ آئے تو یہ دبائیں</button></div>
-  <div class="panel"><h2>آپ کی ڈیجیٹل گرامر کتاب</h2>
-  <div class="chapter"><b>1. Noun - اسم</b><p>کسی شخص، جگہ یا چیز کے نام کو Noun کہتے ہیں۔ مثال: Ali, Peshawar, Book</p></div>
-  <div class="chapter"><b>2. Verb - فعل</b><p>کام بتانے والے لفظ کو Verb کہتے ہیں۔ مثال: go, eat, read</p></div>
-  <div class="chapter"><b>3. Adjective - صفت</b><p>خوبی بتانے والے لفظ کو Adjective کہتے ہیں۔ مثال: big, good, fast</p></div>
-  <div class="chapter"><b>4. Tense - زمانہ</b><p>کام کا وقت بتاتا ہے۔ Past, Present, Future</p></div>
-  </div>`;
-}
-let s=localStorage.getItem('asif_session');
-if(s && getUsers()[s]) home(s); else authScreen();
+function authScreen(m=''){app.innerHTML=`<div class="panel"><h2>خوش آمدید</h2><p>ایک بار لاگ ان کریں، دوبارہ نہیں مانگے گا۔</p>${m?`<p style="color:red">${m}</p>`:''}<input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><button class="btn" onclick="login()">لاگ ان</button><br><br><button class="btn" style="background:#16834b" onclick="signup()">نیا اکاؤنٹ - Sign Up</button></div>`}
+function signup(){let e=email.value.trim(),p=password.value;if(!e||!p)return authScreen('ای میل اور پاس ورڈ لکھیں');let u=getUsers();if(u[e])return authScreen('پہلے سے موجود ہے');u[e]=p;saveUsers(u);localStorage.setItem('asif_session',e);home(e)}
+function login(){let e=email.value.trim(),p=password.value;let u=getUsers();if(u[e]&&u[e]===p){localStorage.setItem('asif_session',e);home(e)}else authScreen('غلط ہے، پہلے Sign Up کریں')}
+function logout(){localStorage.removeItem('asif_session');authScreen('لاگ آؤٹ ہو گئے۔')}
+const LEVELS=[
+{title:"Noun, Pronoun, Verb",ch:[
+{t:"Noun - اسم",d:"Name of a person, place, thing or idea.",u:"کسی شخص، جگہ، چیز یا خیال کے نام کو اسم کہتے ہیں۔",ty:"Proper, Common, Collective, Abstract",ex:"Ali, Peshawar, Book, Honesty",pr:"اپنے 5 Noun لکھیں۔"},
+{t:"Pronoun - ضمیر",d:"Word used in place of Noun.",u:"اسم کی جگہ آنے والے لفظ کو ضمیر کہتے ہیں۔",ty:"He, She, It, They, This, That",ex:"He is my friend. It is a book.",pr:"He, She سے 2 جملے بنائیں۔"},
+{t:"Verb - فعل",d:"Word that shows action.",u:"کام بتانے والے لفظ کو فعل کہتے ہیں۔",ty:"Go, Eat, Read, Play, Write",ex:"He plays. She reads a book.",pr:"اپنے 5 Verb لکھیں۔"}]},
+{title:"Adjective, Adverb, Preposition",ch:[
+{t:"Adjective - صفت",d:"Word that describes a Noun.",u:"اسم کی خوبی بتانے والے لفظ کو صفت کہتے ہیں۔",ty:"Good, Big, Five, This, Tall",ex:"Good boy, Big house",pr:"Adjective والے 3 جملے بنائیں۔"},
+{t:"Adverb",d:"Word that describes a Verb.",u:"فعل کی خوبی بتانے والا لفظ۔",ty:"Slowly, Fast, Today, Here",ex:"He runs fast.",pr:"Adverb پہچانیں: She speaks slowly."},
+{t:"Preposition",d:"Word that shows relation.",u:"اسم کا دوسرے لفظ سے رشتہ بتانے والا لفظ۔",ty:"In, On, At, To, From",ex:"Book is on table.",pr:"In, On, At سے جملے بنائیں۔"}]},
+{title:"Conjunction, Article",ch:[
+{t:"Conjunction",d:"Word that joins words.",u:"دو لفظوں کو جوڑنے والا لفظ۔",ty:"And, But, Or, Because",ex:"Ali and Ahmed are friends.",pr:"And, But سے جملے بنائیں۔"},
+{t:"Interjection",d:"Word that shows sudden feeling.",u:"اچانک جذبات والا لفظ۔",ty:"Wow!, Oh!, Hurrah!",ex:"Wow! Nice car.",pr:"3 Interjection لکھیں۔"},
+{t:"Article",d:"A, An, The are Articles.",u:"A, An, The کو Article کہتے ہیں۔",ty:"A boy, An apple, The sun",ex:"A pen, An egg, The moon",pr:"A/An/The لگائیں۔"}]},
+{title:"Present Tense",ch:[
+{t:"Present Simple",d:"Daily routine or habit.",u:"روز کا کام یا عادت۔",ty:"Verb + s/es",ex:"He plays. I go to school.",pr:"He ___ cricket. (play)"},
+{t:"Present Continuous",d:"Action happening now.",u:"جو کام ابھی ہو رہا ہے۔",ty:"Is/Am/Are + Verb-ing",ex:"He is playing.",pr:"She ___ reading. (is)"},
+{t:"Present Perfect",d:"Action just finished.",u:"ابھی ابھی ختم ہوا کام۔",ty:"Has/Have + Verb 3rd",ex:"He has eaten.",pr:"Has/Have سے جملہ بنائیں۔"}]},
+{title:"Past Tense",ch:[
+{t:"Past Simple",d:"Action finished in past.",u:"گزرے وقت کا کام۔",ty:"Verb 2nd form",ex:"He went. I played.",pr:"He ___ yesterday. (go)"},
+{t:"Past Continuous",d:"Action was continuing.",u:"گزرے وقت میں جاری کام۔",ty:"Was/Were + Verb-ing",ex:"He was playing.",pr:"Was/Were سے جملہ بنائیں۔"},
+{t:"Past Perfect",d:"Action finished before another.",u:"دوسرے کام سے پہلے ختم ہوا۔",ty:"Had + Verb 3rd",ex:"He had eaten before I came.",pr:"Had سے جملہ بنائیں۔"}]},
+{title:"Future Tense",ch:[
+{t:"Future Simple",d:"Action will happen.",u:"آنے والے وقت کا کام۔",ty:"Will + Verb",ex:"He will come.",pr:"Will سے جملہ بنائیں۔"},
+{t:"Future Continuous",d:"Action will be continuing.",u:"مستقبل میں جاری کام۔",ty:"Will be + Verb-ing",ex:"He will be playing.",pr:"Will be سے جملہ بنائیں۔"},
+{t:"Future Perfect",d:"Action will be finished.",u:"مستقبل میں ختم ہو چکا ہوگا۔",ty:"Will have + Verb 3rd",ex:"He will have done work.",pr:"Will have سے جملہ بنائیں۔"}]},
+{title:"Sentence",ch:[
+{t:"Sentence - جملہ",d:"Group of words with complete sense.",u:"پورا مطلب دینے والے لفظوں کا گروہ۔",ty:"Assertive, Question, Order, Exclamatory",ex:"Ali is a good boy.",pr:"4 طرح کے جملے بنائیں۔"},
+{t:"Subject Predicate",d:"Subject - about whom. Predicate - what is said.",u:"Subject - جس کی بات ہو۔ Predicate - جو کہا جائے۔",ty:"Ali / is playing",ex:"Birds fly.",pr:"Subject Predicate الگ کریں۔"},
+{t:"Object",d:"On whom action is done.",u:"جس پر کام ہو۔",ty:"Ali eats mango.",ex:"Mango is Object.",pr:"Object پہچانیں۔"}]},
+{title:"Active Passive",ch:[
+{t:"Active Voice",d:"Subject does action.",u:"فاعل خود کام کرے۔",ty:"Ali eats mango.",ex:"She writes a letter.",pr:"Active کی پہچان کریں۔"},
+{t:"Passive Voice",d:"Action is done on Subject.",u:"کام فاعل پر ہو۔",ty:"Mango is eaten by Ali.",ex:"Letter is written by her.",pr:"Passive میں بدلیں۔"},
+{t:"Rules",d:"Object becomes Subject.",u:"مفعول فاعل بن جاتا ہے۔",ty:"Is + Verb 3rd + By",ex:"Book is read by me.",pr:"2 جملے Passive کریں۔"}]},
+{title:"Direct Indirect",ch:[
+{t:"Direct Speech",d:"Exact words in commas.",u:"اصل الفاظ۔",ty:'He said, "I am busy."',ex:'Ali said, "I go."',pr:"Direct جملہ بنائیں۔"},
+{t:"Indirect Speech",d:"Reported words.",u:"اپنی زبان میں بتانا۔",ty:"He said that he was busy.",ex:"Ali said that he went.",pr:"Indirect میں بدلیں۔"},
+{t:"Rules",d:"Said to becomes told.",u:"زمانہ ایک قدم پیچھے۔",ty:"This-That, Now-Then",ex:"He said that he was ill.",pr:"2 جملے Indirect کریں۔"}]},
+{title:"Final Grammar",ch:[
+{t:"Phrase Clause",d:"Phrase - no verb. Clause - has Subject+Verb.",u:"Phrase - ادھورا۔ Clause - پورا۔",ty:"In the morning / When he came",ex:"In the morning, he came.",pr:"پہچان کریں۔"},
+{t:"Singular Plural",d:"Singular - one. Plural - many.",u:"واحد - ایک۔ جمع - زیادہ۔",ty:"Boy-Boys, Child-Children",ex:"Book-Books",pr:"Plural بنائیں۔"},
+{t:"Common Mistakes",d:"He do - Wrong. He does - Right.",u:"عام غلطیاں۔",ty:"Is/Am/Are, Has/Have",ex:"She has a pen.",pr:"غلطی ٹھیک کریں۔"}]}
+];
+function makeTest(level){let base=[["What is Noun?","Name of person/place","Action word","Joining word",0],["He is ___ Pronoun.","Yes","No","Maybe",0],["Verb shows ___","Action","Name","Feeling",0],["Adjective describes ___","Noun","Verb","Preposition",0],["Adverb describes ___","Verb","Noun","Article",0],["Preposition example ___","On","Run","Good",0],["Conjunction example ___","And","Big","Slowly",0],["Article is ___","A/An/The","Go/Play","He/She",0],["Present Simple: He ___","plays","play","playing",0],["Passive: Mango ___ by Ali.","is eaten","eats","eat",0]];return base.map((q,i)=>[`Level ${level+1} - Q${i+1}: ${q[0]}`,q.slice(1,4),q[4]])}
+const TESTS=[];for(let i=0;i<10;i++)TESTS.push(makeTest(i));
+let quiz=null;
+function home(e){app.innerHTML=`<div class="panel"><b>السلام علیکم، ${e}</b><br><button onclick="logout()">لاگ آؤٹ</button></div><div class="panel"><h2>کتاب - Level 1 سے 10</h2><p>پہلے سبق پڑھیں، پھر Mock Test دیں۔</p><button class="btn" style="background:#b8860b" onclick="startFinal()">🏆 FINAL TEST - 100 MCQs</button></div><div class="grid">${LEVELS.map((l,i)=>`<button class="panel" onclick="openLevel(${i})"><b>LEVEL ${i+1}</b><br>${l.title}</button>`).join('')}</div>`}
+function openLevel(i){let l=LEVELS[i];app.innerHTML=`<button onclick="home(localStorage.getItem('asif_session'))">← ہوم</button><h2>LEVEL ${i+1}: ${l.title}</h2>${l.ch.map((c,j)=>`<button class="chapter" onclick="lesson(${i},${j})"><b>${j+1}. ${c.t}</b></button>`).join('')}<button class="btn" style="background:#16834b" onclick="startLevelTest(${i})">📝 MOCK TEST - 10 MCQs - Level ${i+1}</button>`}
+function lesson(i,j){let c=LEVELS[i].ch[j];app.innerHTML=`<button onclick="openLevel(${i})">← واپس</button><div class="panel"><h2>${c.t}</h2><div class="def"><b>Easy Definition - English</b><div class="en">${c.d}</div><b>آسان اردو تعریف</b><div>${c.u}</div></div><div class="panel"><b>Types</b><p>${c.ty}</p></div><div class="ex"><b>Easy Examples</b><div class="en">${c.ex}</div></div><div class="panel"><b>Practice</b><p>${c.pr}</p></div><button class="btn" onclick="lesson(${i},${Math.min(LEVELS[i].ch.length-1,j+1)})">اگلا باب</button></div>`}
+function startLevelTest(i){quiz={qs:TESTS[i],at:0,score:0,done:false,title:'Level '+(i+1)+' Mock Test'};showQ()}
+function startFinal(){let all=TESTS.flat();quiz={qs:all.slice(0,100),at:0,score:0,done:false,title:'Final Test - 100 MCQs'};showQ()}
+function showQ(){let q=quiz.qs[quiz.at];app.innerHTML=`<button onclick="home(localStorage.getItem('asif_session'))">← ہوم</button><div><b>${quiz.title}</b> - ${quiz.at+1}/${quiz.qs.length}</div><div class="panel"><h3 class="en">${q[0]}</h3>${q[1].map((o,k)=>`<button class="opt" onclick="answer(${k})">${String.fromCharCode(65+k)}. ${o}</button>`).join('')}<p id="fb"></p><button class="btn" id="next" style="display:none" onclick="nextQ()">اگلا سوال</button></div>`}
+function answer(k){if(quiz.done)return;quiz.done=true;let q=quiz.qs[quiz.at];document.querySelectorAll('.opt').forEach((b,j)=>{if(j===q[2])b.classList.add('ok');else if(j===k)b.classList.add('bad')});if(k===q[2])quiz.score++;document.getElementById('fb').textContent=k===q[2]?'درست! شاباش':'درست جواب: '+q[1][q[2]];document.getElementById('next').style.display='block'}
+function nextQ(){if(quiz.at<quiz.qs.length-1){quiz.at++;quiz.done=false;showQ()}else{let t=quiz.qs.length,p=Math.round(quiz.score/t*100);app.innerHTML=`<div class="panel" style="text-align:center"><h2>ٹیسٹ مکمل!</h2><h1>${quiz.score}/${t}</h1><p>Percentage: ${p}%</p><p>${p>=80?'بہت خوب!':p>=50?'اچھی کوشش!':'دوبارہ پڑھیں'}</p><button class="btn" onclick="home(localStorage.getItem('asif_session'))">ہوم</button></div>`}}
+let s=localStorage.getItem('asif_session');if(s&&getUsers()[s])home(s);else authScreen();
 </script></body></html>
