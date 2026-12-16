@@ -1,172 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASIF DIGITAL GRAMMAR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asif Digital Grammar</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f0f4ff;color:#222}
-header{background:linear-gradient(135deg,#1a237e,#3949ab);color:#fff;text-align:center;padding:22px 12px 16px}
-header img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:4px solid #ffd600;background:#fff}
-header h1{margin:10px 0 2px;font-size:24px}
-header p{margin:2px;opacity:.9}
-.card{background:#fff;margin:14px;padding:16px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-input{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#1a237e;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
-button.gold{background:#ffb300;color:#000}
-.hidden{display:none}
-.lesson{border:1px solid #e0e0e0;border-radius:10px;padding:12px;margin:10px 0}
-.small{font-size:13px;color:#555}
-.lock{background:#fff3cd;padding:14px;border-radius:12px;text-align:center}
+body{font-family:sans-serif;background:#0f172a;color:white;padding:15px;margin:0}
+.card{background:white;color:black;padding:20px;border-radius:15px;margin:10px 0}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border-radius:8px;font-size:16px}
+.lesson{background:#1e293b;padding:15px;border-radius:12px;margin:10px 0}
 </style>
 </head>
 <body>
 
-<!-- TOP PROFILE -->
-<header>
-<img src="FB_IMG_1796638807523.jpg" onerror="this.src='https://via.placeholder.com/92?text=ASIF'" alt="Asif Shalmani">
-<h1>ASIF DIGITAL GRAMMAR</h1>
-<p>By Muhammad Asif Shalmani - Peshawar</p>
-<p>Complete English + Urdu Grammar | Fees Only Rs 250</p>
-</header>
-
-<!-- AUTH -->
-<div class="card" id="authCard">
-<h2>Sign Up / Login</h2>
+<div id="authCard" class="card">
+<h2>Asif Digital Grammar</h2>
+<p>Create Account</p>
 <input id="uName" placeholder="Full Name">
-<input id="uDistrict" placeholder="District - e.g. Peshawar">
+<input id="uDistrict" placeholder="District / City">
 <input id="uEmail" placeholder="Email">
 <input id="uPass" type="password" placeholder="Password">
-<button onclick="signup()">Create Account & Start - 10 Min Free</button>
-<p class="small">10 Minutes Free Trial ke baad Rs 250 Easypaisa se pay karna hoga.</p>
+<button onclick="signup()">Create Account & Start</button>
 </div>
 
-<!-- APP -->
-<div class="card hidden" id="appCard">
-<h2>Welcome <span id="showName"></span> 👋</h2>
-<p>Free Time Left: <b id="timer">10:00</b> | Status: <b id="statusText">FREE TRIAL</b></p>
-<div class="lesson"><h3>1. Present Simple</h3><p><b>Urdu:</b> Main school jata hoon.</p><p><b>English:</b> I go to school.</p><p><b>Formula:</b> Subject + Verb (s/es) + Object</p></div>
-<div class="lesson"><h3>2. Past Simple</h3><p><b>Urdu:</b> Main school gaya.</p><p><b>English:</b> I went to school.</p><p><b>Formula:</b> Subject + Verb 2nd Form + Object</p></div>
-<div class="lesson"><h3>3. Future Simple</h3><p><b>Urdu:</b> Main school jaunga.</p><p><b>English:</b> I will go to school.</p><p><b>Formula:</b> Subject + will + Verb + Object</p></div>
-<div class="lesson"><h3>4. Test - Translate</h3><p>Wo cricket khelta hai. = ?</p><p>Answer: He plays cricket.</p></div>
-<div id="payBox" class="lock hidden">
-<h3>🔒 Trial Khatam - Fees Rs 250</h3>
-<p>Easypaisa: <b>03319793741</b> - Muhammad Asif</p>
-<p>Paise bhej kar neeche Transaction ID likh dein.</p>
-<input id="txnId" placeholder="Easypaisa Transaction ID">
-<button class="gold" onclick="submitPay()">I Paid - Send For Approval</button>
-<p class="small">Admin approve karega to app unlock ho jayega.</p>
-</div>
-<button onclick="logout()">Logout</button>
-</div>
+<div id="app" style="display:none">
+<h2>Welcome! 🎉</h2>
+<p id="welcomeMsg"></p>
+<button onclick="logout()" style="background:#dc2626">Logout</button>
 
-<!-- HIDDEN ADMIN - Only shows with ?admin -->
-<div class="card hidden" id="adminCard">
-<h2>🔐 Admin Panel - Private</h2>
-<p class="small">Sirf asifshalmani741@gmail.com ke liye. Ye kisi aur ko nazar nahi aayega.</p>
-<div id="adminLogin">
-<input id="aEmail" placeholder="Admin Email">
-<input id="aPass" type="password" placeholder="Admin Password">
-<button onclick="adminLogin()">Open Admin</button>
-<button class="gold" onclick="setFirstPassword()">First Time? Set My Password</button>
-<p class="small">Pehli baar: Email likhein + Naya Password likhein + Set My Password dabayein. Password sirf aapke mobile me rahega.</p>
-</div>
-<div id="adminMain" class="hidden">
-<h3>All Users</h3>
-<div id="userList"></div>
-<h3>Change My Password</h3>
-<input id="newPass" type="password" placeholder="Naya Password Likhein">
-<button onclick="changePassword()">Change Password</button>
-<p class="small">Password sirf aap badal sakte hain. Koi aur nahi.</p>
-<button onclick="logout()">Logout Admin</button>
-</div>
+<div class="lesson"><h3>1. Present Simple</h3><p>I speak English. / He speaks English.</p></div>
+<div class="lesson"><h3>2. Past Simple</h3><p>I spoke English yesterday.</p></div>
+<div class="lesson"><h3>3. Future Simple</h3><p>I will speak English tomorrow.</p></div>
+<div class="lesson"><h3>4. Present Continuous</h3><p>I am speaking English now.</p></div>
+
+<p><a href="admin.html" style="color:white">Admin Panel</a></p>
 </div>
 
 <script>
-const ADMIN_EMAIL = "asifshalmani741@gmail.com";
-let users = JSON.parse(localStorage.getItem("adg_users")||"[]");
-let current = JSON.parse(localStorage.getItem("adg_current")||"null");
-let trialEnd = localStorage.getItem("adg_trial_end");
-
-// Show Admin ONLY if ?admin in link - hidden for others
-if(location.search.includes("admin")){ document.getElementById("adminCard").classList.remove("hidden"); }
-
+if(localStorage.getItem("adg_current")){
+  document.getElementById("authCard").style.display="none";
+  document.getElementById("app").style.display="block";
+  document.getElementById("welcomeMsg").innerText="Welcome " + localStorage.getItem("adg_name");
+}
 function signup(){
-  let name=document.getElementById("uName").value.trim();
-  let dist=document.getElementById("uDistrict").value.trim();
-  let email=document.getElementById("uEmail").value.trim().toLowerCase();
-  let pass=document.getElementById("uPass").value;
-  if(!name||!email||!pass){alert("Name, Email, Password zaroori hai");return;}
-  if(!users.find(u=>u.email===email)){
-    users.push({name,district:dist,email,pass,paid:false,txn:"",time:new Date().toLocaleString()});
-    localStorage.setItem("adg_users",JSON.stringify(users));
-  }
-  current={name,district:dist,email};
-  localStorage.setItem("adg_current",JSON.stringify(current));
-  if(!trialEnd){ trialEnd=Date.now()+10*60*1000; localStorage.setItem("adg_trial_end",trialEnd); }
-  showApp();
+  var n=document.getElementById("uName").value;
+  var d=document.getElementById("uDistrict").value;
+  var e=document.getElementById("uEmail").value;
+  var p=document.getElementById("uPass").value;
+  if(!n||!e||!p){alert("Name, Email aur Password likhain");return;}
+  localStorage.setItem("adg_current", e);
+  localStorage.setItem("adg_name", n);
+  // Admin ke liye save
+  var list=JSON.parse(localStorage.getItem("users")||"[]");
+  list.push({name:n,district:d,email:e,feedback:"New User"});
+  localStorage.setItem("users",JSON.stringify(list));
+  document.getElementById("authCard").style.display="none";
+  document.getElementById("app").style.display="block";
+  document.getElementById("welcomeMsg").innerText="Welcome " + n;
 }
-function showApp(){
-  if(!current) return;
-  document.getElementById("authCard").classList.add("hidden");
-  document.getElementById("appCard").classList.remove("hidden");
-  document.getElementById("showName").innerText=current.name;
-  startTimer();
+function logout(){
+  localStorage.removeItem("adg_current");
+  location.reload();
 }
-function startTimer(){
-  let me=users.find(u=>u.email===current.email);
-  if(me && me.paid){ document.getElementById("statusText").innerText="PAID - UNLOCKED"; document.getElementById("timer").innerText="Unlimited"; return; }
-  setInterval(()=>{
-    let left=Math.floor((trialEnd-Date.now())/1000);
-    if(left<=0){ document.getElementById("timer").innerText="00:00"; document.getElementById("payBox").classList.remove("hidden"); document.getElementById("statusText").innerText="LOCKED"; }
-    else{ let m=Math.floor(left/60), s=left%60; document.getElementById("timer").innerText=m+":"+(s<10?"0"+s:s); }
-  },1000);
-}
-function submitPay(){
-  let txn=document.getElementById("txnId").value.trim();
-  if(!txn){alert("Transaction ID likhein");return;}
-  let me=users.find(u=>u.email===current.email);
-  if(me){ me.txn=txn; localStorage.setItem("adg_users",JSON.stringify(users)); alert("Request bhej di gayi. Admin approve karega."); }
-}
-function logout(){ localStorage.removeItem("adg_current"); location.reload(); }
-
-// ADMIN LOGIC - Password sirf user ke mobile me, localStorage me
-function setFirstPassword(){
-  let email=document.getElementById("aEmail").value.trim().toLowerCase();
-  let pass=document.getElementById("aPass").value;
-  if(email!==ADMIN_EMAIL){ alert("Sirf Admin Email allowed hai"); return; }
-  if(!pass||pass.length<4){ alert("4 se zyada ka password likhein"); return; }
-  localStorage.setItem("adg_admin_pass",pass);
-  alert("Password Set Ho Gaya! Ab dobara Login karein. Ye password sirf aapko pata hai.");
-}
-function adminLogin(){
-  let email=document.getElementById("aEmail").value.trim().toLowerCase();
-  let pass=document.getElementById("aPass").value;
-  let saved=localStorage.getItem("adg_admin_pass");
-  if(email!==ADMIN_EMAIL){ alert("You are not Admin"); return; }
-  if(!saved){ alert("Pehle Set My Password dabayein"); return; }
-  if(pass!==saved){ alert("Wrong Password"); return; }
-  document.getElementById("adminLogin").classList.add("hidden");
-  document.getElementById("adminMain").classList.remove("hidden");
-  showUsers();
-}
-function showUsers(){
-  let html="";
-  users.forEach((u,i)=>{
-    html+=`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:6px 0"><b>${u.name}</b> - ${u.district}<br>${u.email}<br>Status: ${u.paid?"✅ PAID":"⏳ FREE / PENDING"} | Txn: ${u.txn||"-"}<br><button onclick="approveUser(${i})">Approve / Free Karo</button></div>`;
-  });
-  document.getElementById("userList").innerHTML=html||"Abhi koi user nahi hai";
-}
-function approveUser(i){ users[i].paid=true; localStorage.setItem("adg_users",JSON.stringify(users)); showUsers(); alert("User Unlocked!"); }
-function changePassword(){
-  let np=document.getElementById("newPass").value;
-  if(!np||np.length<4){ alert("Naya password likhein"); return; }
-  localStorage.setItem("adg_admin_pass",np);
-  alert("Password Change Ho Gaya! Naya password sirf aapko pata hai.");
-  document.getElementById("newPass").value="";
-}
-if(current) showApp();
 </script>
 </body>
 </html>
