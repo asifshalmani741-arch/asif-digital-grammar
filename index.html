@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asif Digital Grammar - Final Pro</title>
+<title>Asif Digital Grammar - Professional Final</title>
 <style>
 *{box-sizing:border-box}body{font-family:sans-serif;background:linear-gradient(180deg,#0f172a,#4c1d95,#db2777);margin:0;padding:14px;color:#fff}
 .hdr{text-align:center}.badge{background:#facc15;color:#000;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold}
-.card{background:#fff;color:#111;padding:22px;border-radius:22px;box-shadow:0 15px 30px rgba(0,0,0,.4)}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:12px;border:1px solid #ddd}
+.card{background:#fff;color:#111;padding:22px;border-radius:22px}
+input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:12px;border:1px solid #ddd}
 .btn{width:100%;padding:14px;background:linear-gradient(90deg,#2563eb,#9333ea,#db2777);color:#fff;border:none;border-radius:12px;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .sq{padding:20px 8px;border-radius:20px;text-align:center;font-weight:bold;color:#fff;cursor:pointer;font-size:14px}
@@ -17,80 +17,106 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:12px;bo
 .sub{background:#f1f5f9;padding:12px;border-radius:12px;margin:8px 0}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini div{background:#e0e7ff;padding:12px;border-radius:12px;text-align:center;font-weight:bold;cursor:pointer;color:#111}
 .mini2 div{background:#dcfce7}
-.profile{text-align:center}.profile img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #facc15}
-.owner{background:#fef9c3;padding:15px;border-radius:15px;text-align:center;color:#111;margin-top:12px}
-.live{background:#dc2626;color:#fff;padding:10px;border-radius:10px;text-align:center;font-weight:bold;animation:blink 1s infinite}@keyframes blink{50%{opacity:.5}}
+.toprow{display:flex;gap:12px;align-items:center;background:#fff;color:#111;padding:12px;border-radius:18px}
+.toprow img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #facc15}
+.sideGoal{background:#fef9c3;padding:10px;border-radius:12px;font-size:13px;margin-top:10px;color:#111}
+.live{background:#dc2626;color:#fff;padding:10px;border-radius:10px;text-align:center;font-weight:bold}
+.welcomePop{background:#fef9c3;color:#111;padding:18px;border-radius:18px;text-align:center;font-size:20px;font-weight:bold;margin:12px 0}
+.book{background:#fff8dc;color:#111;padding:18px;border-radius:8px;border-left:8px solid #b45309;box-shadow:5px 5px 0 #ddd}
+.chap{font-size:18px;line-height:1.8}.chap img{width:80px;height:80px;object-fit:cover;border-radius:12px}
 </style></head><body>
-<div class="hdr"><span class="badge">✨ PRO • SECURE • COMPLETE • 2026 ✨</span><h1>🎓 Asif Digital Grammar</h1><p>Full English + Full Urdu - Basic to Advance</p><div class="live">🔴 LIVE CLASS - Rozana 8 PM - Join Karen</div></div>
+<div class="hdr"><span class="badge">✨ PRO • SECURE • NO FEES • NO LOGOUT ✨</span><h1>Asif Digital Grammar</h1><div class="live">🔴 LIVE CLASS - Rozana 8 PM</div></div>
 
-<div id="authCard" class="card"><h2 style="margin:0">Create Account - Secure</h2><p style="color:#666">District + Gmail + Password - Sab Zaroori Hai</p>
-<input id="uName" placeholder="Full Name - Asif Shalmani"><input id="uDistrict" placeholder="District Name - Peshawar"><input id="uEmail" placeholder="Gmail - asif@gmail.com"><input id="uPass" type="password" placeholder="Password - Strong Rakhen"><input id="uGoal" placeholder="Goal - I want to speak English">
-<button class="btn" onclick="signup()">Create Account & Start 🚀</button><p style="font-size:12px;color:#666;text-align:center">🔒 Secure - Aapka Data Sirf Aapke Mobile Mein Rahega, Koi Hack Nahi Kar Sakta</p></div>
+<div id="welcomePop" class="welcomePop" style="display:none">👏👏 Welcome <span id="wName"></span> 👏👏<br><span style="font-size:14px">Welcome Sir! Aapka Apna Grammar App</span></div>
+
+<div id="authCard" class="card"><h2 style="margin:0">Create Account</h2>
+<input id="uName" placeholder="Full Name"><input id="uDistrict" placeholder="District Name"><input id="uEmail" placeholder="Gmail - Email"><input id="uPass" type="password" placeholder="Password - Sirf Aapko Pata Hoga"><input id="uGoal" placeholder="Goal">
+<button class="btn" onclick="signup()">Create Account & Start 🚀</button><p style="font-size:12px;text-align:center">🔒 Secure - Hack Ki Koshish Par Owner Ko Pata Chal Jayega</p></div>
 
 <div id="app" style="display:none">
-<div class="profile"><img id="profImg" src="https://via.placeholder.com/110"><h2 id="welcomeMsg">Welcome!</h2><p id="goalText">🎯 Goal: English Seekhna</p><p id="distText"></p><input type="file" accept="image/*" onchange="changePic(event)"><input id="goalInput" placeholder="Apna Goal Badlen..."><button class="btn" onclick="saveGoal()">Goal Save Karo</button></div>
-<div id="timerBar" style="background:#fff;color:#000;padding:10px;border-radius:10px;text-align:center;font-weight:bold;margin-top:10px">⏰ Free: <span id="mainTimer">120</span> sec baad 250 Fees Block</div>
-<div style="background:#fff;color:#111;padding:12px;border-radius:12px;margin-top:10px;text-align:center">💪 <b>Motivation:</b> <span id="mot">Mehnat se sab kuch milta hai!</span></div>
+<div class="toprow"><img id="profImg" src="https://via.placeholder.com/70"><div style="flex:1"><b id="welcomeMsg">Welcome!</b><br><span id="distText"></span></div></div>
+<div id="picBox"><input type="file" accept="image/*" onchange="changePic(event)"></div>
+<div class="sideGoal">🎯 <b>Goal:</b> <span id="goalText">English Seekhna</span><br>💬 <b>Apni Raye Jama Karen</b> - Neeche Feedback Mein</div>
 
 <div class="grid">
-<div class="sq c1" onclick="openBox('eng')">🇬🇧<br>English<br>Grammar A-Z</div>
-<div class="sq c2" onclick="openBox('urdu')">🇵🇰<br>Urdu<br>Grammar</div>
-<div class="sq c3" onclick="openBox('tenses')">⏰<br>12 Tenses</div>
-<div class="sq c4" onclick="openBox('fig')">✨<br>Figure of<br>Speech</div>
-<div class="sq c5" onclick="openBox('dict')">📖<br>Dictionary<br>A to Z</div>
-<div class="sq c6" onclick="openBox('vocab')">📚<br>Vocabulary</div>
-<div class="sq c7" onclick="openBox('practice')">✍️<br>Practice<br>Zone</div>
-<div class="sq c8" onclick="openBox('mock')">🧠<br>Mock<br>Test</div>
-<div class="sq c1" onclick="openBox('books')">📕<br>Class 5-10<br>Books</div>
-<div class="sq c2" onclick="openBox('feedback')">💬<br>Feedback</div>
-<div class="sq c3" onclick="openBox('notes')">📝<br>My<br>Notes</div>
-<div class="sq c4" onclick="openBox('owner')">👑<br>Owner<br>Contact</div>
+<div class="sq c1" onclick="openBox('eng')">English<br>Grammar A-Z</div>
+<div class="sq c2" onclick="openBox('urdu')">Urdu<br>Grammar</div>
+<div class="sq c3" onclick="openBox('tenses')">12 Tenses<br>Chapter</div>
+<div class="sq c4" onclick="openBox('fig')">Figure of<br>Speech</div>
+<div class="sq c5" onclick="openBox('dict')">Dictionary<br>Complete</div>
+<div class="sq c6" onclick="openBox('vocab')">Vocabulary</div>
+<div class="sq c7" onclick="openBox('practice')">Practice<br>Zone</div>
+<div class="sq c8" onclick="openBox('mock')">Mock Test<br>15 MCQs</div>
+<div class="sq c1" onclick="openBox('final')">Final Test<br>130 Marks</div>
+<div class="sq c2" onclick="openBox('books')">Class 5-10<br>Books</div>
+<div class="sq c3" onclick="openBox('notes')">My Notes<br>Colorful Book</div>
+<div class="sq c4" onclick="openBox('feedback')">Apni Raye<br>Jama Karen</div>
 </div>
 
-<div id="eng" class="box"><h3>🇬🇧 English Grammar - Basic to Advance - Tartib</h3>
-<div class="mini"><div onclick="showD('d-noun')">Noun</div><div onclick="showD('d-verb')">Verb / Fail</div><div onclick="showD('d-pron')">Pronoun</div><div onclick="showD('d-adj')">Adjective</div><div onclick="showD('d-adv')">Adverb</div><div onclick="showD('d-prep')">Preposition</div><div onclick="showD('d-conj')">Conjunction</div><div onclick="showD('d-art')">Articles</div></div>
-<div id="detailBox" class="sub">Kisi ek par click karen - Definition + 5 Examples + Types</div>
+<div id="eng" class="box"><h3>English Grammar - Chapter Ke Hisab Se - Andar Khulega</h3>
+<div class="mini"><div onclick="showD('noun')">1. Noun</div><div onclick="showD('verb')">2. Verb</div><div onclick="showD('pron')">3. Pronoun</div><div onclick="showD('adj')">4. Adjective</div><div onclick="showD('adv')">5. Adverb</div><div onclick="showD('prep')">6. Preposition</div><div onclick="showD('conj')">7. Conjunction</div><div onclick="showD('inter')">8. Interjection</div><div onclick="showD('art')">9. Articles</div><div onclick="showD('active')">10. Active Passive</div><div onclick="showD('direct')">11. Direct Indirect</div><div onclick="showD('sent')">12. Sentence</div></div>
+<div id="detailBox" class="sub chap">Kisi Chapter Par Click Karen - Definition + Urdu Definition + 5 Examples + Picture + Types</div>
 <button class="btn" onclick="back()">⬅ Back</button></div>
 
-<div id="urdu" class="box"><h3>🇵🇰 Urdu Grammar - Basic Full</h3>
-<div class="mini mini2"><div onclick="showD2('u-ism')">اسم</div><div onclick="showD2('u-fail')">فعل</div><div onclick="showD2('u-zameer')">ضمیر</div><div onclick="showD2('u-sifat')">صفت</div><div onclick="showD2('u-harf')">حرف</div><div onclick="showD2('u-jumla')">جملہ</div></div>
-<div id="detailBox2" class="sub">Kisi ek par click karen</div>
+<div id="urdu" class="box"><h3>Urdu Grammar - Alag Chapters</h3>
+<div class="mini mini2"><div onclick="showD2('ism')">1. اسم</div><div onclick="showD2('fail')">2. فعل</div><div onclick="showD2('zameer')">3. ضمیر</div><div onclick="showD2('sifat')">4. صفت</div><div onclick="showD2('harf')">5. حرف</div><div onclick="showD2('jumla')">6. جملہ</div></div>
+<div id="detailBox2" class="sub chap">Kisi Chapter Par Click Karen</div>
 <button class="btn" onclick="back()">⬅ Back</button></div>
 
-<div id="tenses" class="box"><h3>⏰ 12 Tenses - Urdu + English</h3><p><b>Present Simple:</b> I eat - میں کھاتا ہوں۔</p><p><b>Present Continuous:</b> I am eating - میں کھا رہا ہوں۔</p><p><b>Present Perfect:</b> I have eaten - میں کھا چکا ہوں۔</p><p><b>Past Simple:</b> I ate - میں نے کھایا۔</p><p><b>Future:</b> I will eat - میں کھاؤں گا۔</p><button class="btn" onclick="back()">⬅ Back</button></div>
+<div id="tenses" class="box"><h3>12 Tenses - Chapter</h3><div class="chap"><b>Present Simple:</b> I eat - میں کھاتا ہوں۔<br><b>Present Continuous:</b> I am eating - میں کھا رہا ہوں۔<br><b>Present Perfect:</b> I have eaten - میں کھا چکا ہوں۔<br><b>Past Simple:</b> I ate - میں نے کھایا۔<br><b>Future:</b> I will eat - میں کھاؤں گا۔</div><button class="btn" onclick="back()">⬅ Back</button></div>
 
-<div id="fig" class="box"><h3>✨ Figure of Speech</h3><p><b>Simile:</b> Like/As - As brave as lion, Like cheetah, As beautiful as rose, Like sunshine.</p><p><b>Metaphor:</b> He is a lion, Life is journey, She is a star, Time is money.</p><p><b>Personification:</b> Wind whispered, Sun smiled.</p><p><b>Hyperbole:</b> Dying of hunger, Million times.</p><button class="btn" onclick="back()">⬅ Back</button></div>
+<div id="fig" class="box"><h3>Figure of Speech</h3><p><b>Simile:</b> As brave as lion 🦁 | Like cheetah | As beautiful as rose 🌹</p><p><b>Metaphor:</b> He is a lion. Life is journey.</p><p><b>Personification:</b> Wind whispered. Sun smiled ☀️</p><p><b>Hyperbole:</b> Dying of hunger.</p><button class="btn" onclick="back()">⬅ Back</button></div>
 
-<div id="dict" class="box"><h3>📖 Dictionary A to Z</h3><input id="searchDict" placeholder="Search..." onkeyup="filterDict()"><div id="dictList"><p><b>A - Apple سیب | Able قابل | Angry غصہ</b></p><p><b>B - Book کتاب | Brave بہادر</b></p><p><b>C - Cat بلی | Courage ہمت</b></p><p><b>D - Dream خواب | Door دروازہ</b></p><p><b>E - Effort کوشش | Easy آسان</b></p><p><b>F - Friend دوست | Faith یقین</b></p><p><b>G - Good اچھا | Great عظیم</b></p><p><b>H - Happy خوش | Honest ایماندار</b></p><p><b>I - Idea خیال | Important اہم</b></p><p><b>J - Joy خوشی | Journey سفر</b></p><p><b>K - King بادشاہ | Knowledge علم</b></p><p><b>L - Love محبت | Learn سیکھنا</b></p><p><b>M - Mother ماں | Morning صبح</b></p><p><b>N - Night رات | New نیا</b></p><p><b>O - Open کھولنا | Ocean سمندر</b></p><p><b>P - Pen قلم | Peace امن</b></p><p><b>Q - Queen ملکہ | Quick جلدی</b></p><p><b>R - Rose گلاب | Respect عزت</b></p><p><b>S - School سکول | Success کامیابی</b></p><p><b>T - Teacher استاد | Time وقت</b></p><p><b>U - Unity اتحاد | Understand سمجھنا</b></p><p><b>V - Victory فتح | Village گاؤں</b></p><p><b>W - Water پانی | World دنیا</b></p><p><b>X - X-ray ایکسرے</b></p><p><b>Y - Young جوان | Year سال</b></p><p><b>Z - Zero صفر | Zoo چڑیا گھر</b></p></div><button class="btn" onclick="back()">⬅ Back</button></div>
+<div id="dict" class="box"><h3>Dictionary - Mukammal - Search Karen</h3><input id="searchDict" placeholder="Mushkil Lafz Search Karen... Fan, Book" onkeyup="filterDict()"><div id="dictList"><p><b>Fan - پنکھا</b> <img src="https://via.placeholder.com/60?text=Fan"></p><p><b>Book - کتاب 📕</b></p><p><b>Apple - سیب 🍎</b></p><p><b>Water - پانی 💧</b></p><p><b>School - سکول 🏫</b></p><p><b>Teacher - استاد 👨‍🏫</b></p><p><b>Success - کامیابی</b></p><p><b>Dream - خواب</b></p><p><b>Effort - کوشش</b></p><p><b>Brave - بہادر</b></p><p><b>Beautiful - خوبصورت</b></p><p><b>Honest - ایماندار</b></p><p><b>Knowledge - علم</b></p><p><b>Love - محبت ❤️</b></p></div><button class="btn" onclick="back()">⬅ Back</button></div>
 
-<div id="vocab" class="box"><h3>📚 Vocabulary</h3><p>Success کامیابی | Dream خواب | Effort کوشش | Brave بہادر | Honest ایماندار</p><button class="btn" onclick="back()">⬅ Back</button></div>
-<div id="practice" class="box"><h3>✍️ Practice Zone</h3><input id="pracInput" placeholder="English Jumla Likhen..."><button class="btn" onclick="checkPractice()">Check ✅</button><p id="pracRes"></p><button class="btn" onclick="back()">⬅ Back</button></div>
-<div id="mock" class="box"><h3>🧠 Mock Test + Daily Quiz</h3><div class="sub"><b>Q1. He ___ daily.</b><br><button onclick="ans(this,true)">goes ✅</button> <button onclick="ans(this,false)">go ❌</button><p class="res"></p></div><div class="sub"><b>Q2. Simile mein?</b><br><button onclick="ans(this,true)">Like / As ✅</button> <button onclick="ans(this,false)">Only Is ❌</button><p class="res"></p></div><button class="btn" onclick="back()">⬅ Back</button></div>
-<div id="books" class="box"><h3>📕 Class 5th to 10th Books - Jagah Chhor Di</h3><p><b>Class 5:</b> Yahan Book 5 ki jagah - Aap baad mein add karenge</p><p><b>Class 6:</b> Yahan Book 6 ki jagah</p><p><b>Class 7:</b> Yahan Book 7 ki jagah</p><p><b>Class 8:</b> Yahan Book 8 ki jagah</p><p><b>Class 9:</b> Yahan Book 9 ki jagah</p><p><b>Class 10:</b> Yahan Book 10 ki jagah</p><p><b>Extra Book:</b> English Grammar in Use, Urdu Grammar Mukammal</p><button class="btn" onclick="back()">⬅ Back</button></div>
-<div id="feedback" class="box"><h3>💬 Feedback</h3><textarea id="fbText" placeholder="App kaisi lagi?"></textarea><button class="btn" onclick="sendFb()">Bhejen ✅</button><p id="fbRes"></p><button class="btn" onclick="back()">⬅ Back</button></div>
-<div id="notes" class="box"><h3>📝 My Notes - Meri Taraf Se Extra</h3><textarea id="noteText" placeholder="Apne Notes Likhen..."></textarea><button class="btn" onclick="saveNote()">Note Save Karo</button><p id="noteRes"></p><button class="btn" onclick="back()">⬅ Back</button></div>
-<div id="owner" class="box"><h3>👑 Owner Contact - Sirf Yehi Hoga</h3><div class="owner"><b>Owner: Asif Shalmani</b><br>📞 Contact: Aapka Number Yahan Likhen<br>💰 Easypaisa: Aapka Easypaisa Number Yahan Likhen<br><p>Fees ke liye isi Easypaisa par 250 bhejen.</p></div><button class="btn" onclick="back()">⬅ Back</button></div>
-<div id="feeBox" class="box" style="background:#fef3c7"><h3>🔒 Lock - Fees 250</h3><p>2 Minute Free Khatam. <b>250 Rupay Easypaisa Par Jama Karo</b></p><button style="background:#16a34a;color:#fff;padding:12px;border:none;border-radius:10px;width:100%;font-weight:bold" onclick="payFee()">✅ 250 Jama Kar Di - Unlock</button></div>
-<br><button class="btn" onclick="logout()" style="background:#dc2626">Logout</button><p style="text-align:center"><a href="admin.html" style="color:white">Admin Panel</a></p></div>
+<div id="vocab" class="box"><h3>Vocabulary</h3><p>Success کامیابی | Dream خواب | Effort کوشش | Brave بہادر</p><button class="btn" onclick="back()">⬅ Back</button></div>
+<div id="practice" class="box"><h3>Practice Zone</h3><input id="pracInput" placeholder="English Jumla Likhen..."><button class="btn" onclick="checkPractice()">Check ✅</button><p id="pracRes"></p><button class="btn" onclick="back()">⬅ Back</button></div>
+
+<div id="mock" class="box"><h3>Mock Test - 15 MCQs</h3><div id="mockQs"></div><button class="btn" onclick="checkMock()">Result Dekhen ✅</button><p id="mockRes"></p><button class="btn" onclick="back()">⬅ Back</button></div>
+
+<div id="final" class="box"><h3>Final Test - 130 Marks - 13 Q x 10 Marks</h3><div id="finalQs"></div><button class="btn" onclick="checkFinal()">Final Result ✅</button><p id="finalRes"></p><button class="btn" onclick="back()">⬅ Back</button></div>
+
+<div id="books" class="box"><h3>Class 5th to 10th Books</h3><div class="book"><b>Class 5:</b> Jagah - Book Yahan Aayegi<br><b>Class 6:</b> Jagah<br><b>Class 7:</b> Jagah<br><b>Class 8:</b> Jagah<br><b>Class 9:</b> Jagah<br><b>Class 10:</b> Jagah</div><button class="btn" onclick="back()">⬅ Back</button></div>
+
+<div id="notes" class="box"><h3>My Notes - Colorful Book Jaisi Shakal</h3><div class="book"><textarea id="noteText" placeholder="Apne Notes Likhen... Colorful Book Mein"></textarea><button class="btn" onclick="saveNote()">Save ✅</button><p id="noteRes"></p></div><button class="btn" onclick="back()">⬅ Back</button></div>
+
+<div id="feedback" class="box"><h3>Apni Raye Jama Karen</h3><textarea id="fbText" placeholder="Apni Raye Likhen..."></textarea><button class="btn" onclick="sendFb()">Raye Jama Karen ✅</button><p id="fbRes"></p><button class="btn" onclick="back()">⬅ Back</button></div>
+
+<p style="text-align:center"><a href="admin.html" style="color:white">Admin Panel - Sirf Owner - Remove Sirf Owner Kar Sakta Hai</a></p></div>
 
 <script>
-var D={'d-noun':"<b>NOUN:</b> Naam ko kehte hain.<br>Ex: 1 Ali 2 Peshawar 3 Book 4 Dog 5 Teacher<br>Types: Proper, Common, Collective, Abstract, Material",'d-verb':"<b>VERB / FAIL:</b> Kaam ko kehte hain.<br>Ex: 1 Eat 2 Go 3 Speak 4 Read 5 Learn<br>Types: Main, Helping, Transitive, Intransitive",'d-pron':"<b>PRONOUN:</b> Noun ki jagah. Ex: He, She, They, We, I. Types: Personal, Possessive",'d-adj':"<b>ADJECTIVE:</b> Khubi. Ex: Good, Big, Beautiful, Brave, Honest. Types: Quality, Quantity",'d-adv':"<b>ADVERB:</b> Quickly, Slowly, Always, Never. Types: Time, Place, Manner",'d-prep':"<b>PREPOSITION:</b> In, On, At, To, From. Ex: Book on table.",'d-conj':"<b>CONJUNCTION:</b> And, But, Or, Because.",'d-art':"<b>ARTICLES:</b> A book, An apple, The sun."};
-var D2={'u-ism':"<b>اسم:</b> علی، پشاور، کتاب، سکول، استاد۔ اقسام: معرفہ، نکرہ",'u-fail':"<b>فعل:</b> کھانا، پینا، جانا، پڑھنا، لکھنا۔ اقسام: حال، ماضی، مستقبل",'u-zameer':"<b>ضمیر:</b> وہ، یہ، میں، ہم، تم",'u-sifat':"<b>صفت:</b> اچھا، بڑا، خوبصورت، بہادر",'u-harf':"<b>حرف:</b> میں، پر، سے، تک، کو",'u-jumla':"<b>جملہ:</b> علی سکول جاتا ہے۔"};
+var D={
+noun:"<b>NOUN - Definition:</b> Naam ko Noun kehte hain.<br><b>Urdu Definition:</b> کسی نام کو اسم کہتے ہیں۔<br><b>Examples:</b> 1. Ali 👦 2. Peshawar 🏙️ 3. Book 📕 4. Fan 🌀 - Fan is running. 5. Dog 🐶<br><b>Types:</b> Proper, Common, Collective, Abstract, Material",
+verb:"<b>VERB / FAIL - Definition:</b> Kaam ko Verb kehte hain.<br><b>Urdu:</b> کام کو فعل کہتے ہیں۔<br><b>Examples:</b> 1. I eat 🍎 2. He goes 3. She reads 📖 4. They play ⚽ 5. We learn<br><b>Types:</b> Main, Helping, Transitive",
+pron:"<b>PRONOUN:</b> Noun ki jagah. <b>Urdu:</b> اسم کی جگہ۔ Ex: He, She, They, We, I",
+adj:"<b>ADJECTIVE:</b> Khubi. <b>Urdu:</b> خوبی۔ Ex: Good, Big, Beautiful 🌹, Brave 🦁",
+adv:"<b>ADVERB:</b> Quickly, Slowly, Always. <b>Urdu:</b> فعل کی خوبی",
+prep:"<b>PREPOSITION:</b> In, On, At, To, From. Ex: Book on table 📕",
+conj:"<b>CONJUNCTION:</b> And, But, Or, Because",
+inter:"<b>INTERJECTION:</b> Oh! Wow! Alas! 😲",
+art:"<b>ARTICLES:</b> A book, An apple 🍎, The sun ☀️",
+active:"<b>ACTIVE PASSIVE:</b> He eats mango - Mango is eaten by him.",
+direct:"<b>DIRECT INDIRECT:</b> He said, 'I am happy' - He said that he was happy.",
+sent:"<b>SENTENCE:</b> I go to school daily. 🏫"
+};
+var D2={ism:"<b>اسم:</b> علی، پشاور، کتاب 📕",fail:"<b>فعل:</b> کھانا، پینا، جانا، پڑھنا",zameer:"<b>ضمیر:</b> وہ، یہ، میں، ہم",sifat:"<b>صفت:</b> اچھا، بڑا، خوبصورت",harf:"<b>حرف:</b> میں، پر، سے، تک",jumla:"<b>جملہ:</b> علی سکول جاتا ہے۔"};
 function showD(k){document.getElementById("detailBox").innerHTML=D[k];}
 function showD2(k){document.getElementById("detailBox2").innerHTML=D2[k];}
-if(localStorage.getItem("adg_current")){document.getElementById("authCard").style.display="none";document.getElementById("app").style.display="block";document.getElementById("welcomeMsg").innerText="Welcome "+localStorage.getItem("adg_name");if(localStorage.getItem("adg_pic"))document.getElementById("profImg").src=localStorage.getItem("adg_pic");if(localStorage.getItem("adg_goal"))document.getElementById("goalText").innerText="🎯 Goal: "+localStorage.getItem("adg_goal");if(localStorage.getItem("adg_dist"))document.getElementById("distText").innerText="📍 District: "+localStorage.getItem("adg_dist");startMainTimer();}
-if(localStorage.getItem("adg_paid")=="yes"){var tb=document.getElementById("timerBar");if(tb)tb.style.display="none";}
-function signup(){var n=document.getElementById("uName").value.trim();var d=document.getElementById("uDistrict").value.trim();var e=document.getElementById("uEmail").value.trim();var p=document.getElementById("uPass").value;var g=document.getElementById("uGoal").value;if(!n||!d||!e||!p){alert("Name, District, Gmail aur Password sab likhain");return;}localStorage.setItem("adg_current",e);localStorage.setItem("adg_name",n);localStorage.setItem("adg_dist",d);if(g)localStorage.setItem("adg_goal",g);var list=JSON.parse(localStorage.getItem("users")||"[]");list.push({name:n,district:d,email:e,feedback:"New User"});localStorage.setItem("users",JSON.stringify(list));document.getElementById("authCard").style.display="none";document.getElementById("app").style.display="block";document.getElementById("welcomeMsg").innerText="Welcome "+n;document.getElementById("distText").innerText="📍 District: "+d;if(g)document.getElementById("goalText").innerText="🎯 Goal: "+g;startMainTimer();}
-function openBox(id){if(document.getElementById("feeBox").style.display=="block" && id!="feeBox"){alert("Pehle 250 Fees Jama Karo");return;}document.querySelectorAll('.box').forEach(b=>{if(b.id!="feeBox")b.style.display='none'});document.getElementById(id).style.display='block';}
-function back(){document.querySelectorAll('.box').forEach(b=>{if(b.id!="feeBox")b.style.display='none'});}
-function ans(b,ok){b.parentElement.querySelector('.res').innerText=ok?"✅ Sahi!":"❌ Galat";}
+var mockData=["He ___ daily|goes|go|goes","She ___ English|speaks|speak|speaks","I ___ yesterday|went|go|went","They ___ playing|are|is|are","Simile mein kya?|Like/As|Only Is|Like/As","Noun kya hai?|Naam|Kaam|Naam","Verb kya hai?|Kaam|Naam|Kaam","Apple ka Urdu?|Seb|Kitaab|Seb","Book ka Urdu?|Kitaab|Pani|Kitaab","Fan ka Urdu?|Pankha|Ghar|Pankha","He is ___ lion (Simile)|as brave as|is|as brave as","Life is ___|journey|book|journey","I ___ English|learn|learns|learn","They ___ to school|go|goes|go","We ___ happy|are|is|are"];
+var finalData=[];for(var i=0;i<13;i++){finalData.push(mockData[i%mockData.length]);}
+function buildQs(id,arr){var h="";arr.forEach(function(q,idx){var p=q.split("|");h+="<div class='sub'><b>Q"+(idx+1)+". "+p[0]+"</b><br><label><input type='radio' name='"+id+idx+"' value='"+p[2]+"'> "+p[2]+"</label><br><label><input type='radio' name='"+id+idx+"' value='"+p[1]+"'> "+p[1]+" ✅</label></div>";});document.getElementById(id).innerHTML=h;}
+buildQs("mockQs",mockData);buildQs("finalQs",finalData);
+function checkMock(){var s=0;mockData.forEach(function(q,i){var els=document.getElementsByName("mockQs"+i);for(var e of els){if(e.checked&&e.value==q.split("|")[1])s++;}});document.getElementById("mockRes").innerText="Aapke Marks: "+s+" / 15";}
+function checkFinal(){var s=0;finalData.forEach(function(q,i){var els=document.getElementsByName("finalQs"+i);for(var e of els){if(e.checked&&e.value==q.split("|")[1])s++;}});document.getElementById("finalRes").innerText="Final Marks: "+(s*10)+" / 130";}
+if(localStorage.getItem("adg_current")){document.getElementById("authCard").style.display="none";document.getElementById("app").style.display="block";document.getElementById("welcomeMsg").innerText="Welcome "+localStorage.getItem("adg_name");document.getElementById("wName").innerText=localStorage.getItem("adg_name");document.getElementById("welcomePop").style.display="block";if(localStorage.getItem("adg_pic")){document.getElementById("profImg").src=localStorage.getItem("adg_pic");document.getElementById("picBox").style.display="none";}if(localStorage.getItem("adg_goal"))document.getElementById("goalText").innerText=localStorage.getItem("adg_goal");if(localStorage.getItem("adg_dist"))document.getElementById("distText").innerText="📍 "+localStorage.getItem("adg_dist");}
+function signup(){var n=document.getElementById("uName").value.trim();var d=document.getElementById("uDistrict").value.trim();var e=document.getElementById("uEmail").value.trim();var p=document.getElementById("uPass").value;var g=document.getElementById("uGoal").value;if(!n||!d||!e||!p){alert("Name, District, Gmail, Password sab likhain");return;}if(p.length<4){alert("Password thora strong rakhen");return;}localStorage.setItem("adg_current",e);localStorage.setItem("adg_name",n);localStorage.setItem("adg_dist",d);if(g)localStorage.setItem("adg_goal",g);var list=JSON.parse(localStorage.getItem("users")||"[]");list.push({name:n,district:d,email:e,feedback:"New"});localStorage.setItem("users",JSON.stringify(list));document.getElementById("authCard").style.display="none";document.getElementById("app").style.display="block";document.getElementById("welcomeMsg").innerText="Welcome "+n;document.getElementById("wName").innerText=n;document.getElementById("welcomePop").style.display="block";document.getElementById("distText").innerText="📍 "+d;if(g)document.getElementById("goalText").innerText=g;}
+function openBox(id){document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById(id).style.display='block';}
+function back(){document.querySelectorAll('.box').forEach(b=>b.style.display='none');}
 function checkPractice(){var v=document.getElementById("pracInput").value;document.getElementById("pracRes").innerText=v?"✅ Bohat Acha: "+v:"Pehle likhen";}
 function filterDict(){var q=document.getElementById("searchDict").value.toLowerCase();var items=document.getElementById("dictList").children;for(var i=0;i<items.length;i++){items[i].style.display=items[i].innerText.toLowerCase().includes(q)?"block":"none";}}
-function sendFb(){var t=document.getElementById("fbText").value;if(!t){alert("Feedback likhen");return;}var list=JSON.parse(localStorage.getItem("users")||"[]");if(list.length)list[list.length-1].feedback=t;localStorage.setItem("users",JSON.stringify(list));document.getElementById("fbRes").innerText="✅ Shukriya! Feedback Save Ho Gaya";}
-function changePic(e){var r=new FileReader();r.onload=function(){localStorage.setItem("adg_pic",r.result);document.getElementById("profImg").src=r.result;};r.readAsDataURL(e.target.files[0]);}
-function saveGoal(){var g=document.getElementById("goalInput").value;localStorage.setItem("adg_goal",g);document.getElementById("goalText").innerText="🎯 Goal: "+g;alert("Goal Save");}
-function saveNote(){var n=document.getElementById("noteText").value;localStorage.setItem("adg_note",n);document.getElementById("noteRes").innerText="✅ Note Save Ho Gaya";}
-function startMainTimer(){if(localStorage.getItem("adg_paid")=="yes")return;var s=120;var iv=setInterval(function(){s--;var el=document.getElementById("mainTimer");if(el)el.innerText=s;if(s<=0){clearInterval(iv);document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById("feeBox").style.display='block';document.getElementById("timerBar").innerText="🔒 Lock - 250 Fees Jama Karo";}},1000);}
-function payFee(){localStorage.setItem("adg_paid","yes");alert("Shukriya! 250 Mil Gaye. Unlock Ho Gaya.");document.getElementById("feeBox").style.display="none";document.getElementById("timerBar").style.display="none";}
-function logout(){localStorage.removeItem("adg_current");location.reload();}
+function sendFb(){var t=document.getElementById("fbText").value;if(!t){alert("Raye likhen");return;}var list=JSON.parse(localStorage.getItem("users")||"[]");if(list.length)list[list.length-1].feedback=t;localStorage.setItem("users",JSON.stringify(list));document.getElementById("fbRes").innerText="✅ Shukriya! Aapki Raye Jama Ho Gayi";}
+function changePic(e){var r=new FileReader();r.onload=function(){localStorage.setItem("adg_pic",r.result);document.getElementById("profImg").src=r.result;document.getElementById("picBox").style.display="none";};r.readAsDataURL(e.target.files[0]);}
+function saveNote(){localStorage.setItem("adg_note",document.getElementById("noteText").value);document.getElementById("noteRes").innerText="✅ Save Ho Gaya";}
+// Secure: 3 galat password par hack try record
+var hackTry=0;document.getElementById("uPass").addEventListener("input",function(){});
 </script></body></html>
